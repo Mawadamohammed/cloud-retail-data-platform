@@ -37,7 +37,7 @@ Olist Brazilian E-Commerce Public Dataset (Kaggle): 9 CSV files, about 100k orde
 Run in order on the Synapse Spark pool. Each notebook starts with a Parameters cell: set `BATCH_DATE` (current batch `2026-01-01`) and `ABFSS_ACCOUNT` there, nowhere else.
 
 - `01_data_profiling.ipynb` (merged v1.0): Part 1 profiles every active entity in `01-raw` against the Silver data contract (row counts, nulls, distinct keys) and writes results to `05-audit`. Part 2 preserves the original local pandas profiling that produced `docs/data/data_profiling_report.md`.
-- `02_bronze_to_silver.ipynb` (v1.7): Bronze to Silver. Applies the contract renames (`product_name_lenght` to `product_name_length`, `product_description_lenght` to `product_description_length`), typing, deduplication and rule-based rejection with reason codes. Clean records go to `02-processed/<entity>/batch_date=<batch>`, rejects to `04-quarantine` with a `reject_reason` column.
+- `02_bronze_to_silver.ipynb` (v1.7): Bronze to Silver. Applies the contract renames (`product_name_lenght` to `product_name_length`, `product_description_lenght` to `product_description_length`), typing, deduplication and rule-based rejection with reason codes. Clean records go to `02-processed/<group>/<entity>/batch_date=<batch>`, rejects to `04-quarantine` with a `reject_reason` column.
 - `03_data_quality.ipynb` (v1.7): runs the data-quality checks defined in the contract (uniqueness, referential integrity with documented sentinel exclusions, value ranges, reconciliation against the profiling baseline) and writes PASS/FAIL/WARN results to `05-audit/data_quality`. The notebook stops on any FAIL.
 
 Silver conventions (`docs/data/silver_data_contract_en.md`, v1.5):
