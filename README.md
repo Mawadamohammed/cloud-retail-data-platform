@@ -6,6 +6,8 @@ Team project (DEPI), 6 members. Work in progress.
 
 ## Architecture
 
+![Architecture diagram](docs/architecture_diagram.png)
+
 - Storage: ADLS Gen2 account `stretaildatalake01` (hierarchical namespace on), container `retail-data`, resource group `rg-retail-data-platform` (Poland Central).
 - Zones: `01-raw` (Bronze, CSVs exactly as received), `02-processed` (Silver, parquet), `04-quarantine` (rejected records with reason codes), `05-audit` (profiling, reconciliation and data-quality results).
 - Compute: Azure Synapse Analytics workspace `synapse-retail-mwd`, Spark pool `sparkretail` (Small, auto-pause after 5 minutes).
