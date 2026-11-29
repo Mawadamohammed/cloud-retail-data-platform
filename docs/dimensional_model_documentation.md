@@ -1,0 +1,115 @@
+# Dimensional Model Documentation
+**Retail Data Platform - DEPI Graduation Project**
+**Role: Member 5 - Data Modeling & Gold Engineer**
+**Dataset: Olist Brazilian E-Commerce**
+
+---
+
+## 1. Design decisions (need team sign-off)
+
+| # | Decision | Reason |
+|---|----------|--------|
+| 1 | **Dim_Store is built from Olist `sellers`** | Olist is a marketplace dataset with no physical stores. A seller is the closest concept to a store. The Power BI "Store Analysis" pages will therefore read as seller analysis. |
+| 2 | **Net Sales = item price** | Olist has no discount field. Freight is kept as a separate measure. If the team defines Net Sales differently (e.g. price + freight), only the `net_sales` expression in the build notebook changes. |
+| 3 | **Canceled orders are excluded from the fact** | They carry no completed revenue. Team can relax this filter if they want a full order funnel. |
+| 4 | **Grain = one row per order item** | The most detailed grain Olist supports; quantity is always 1 per row. |
+| 5 | **Orphan foreign keys map to an Unknown member, never rejected** | Decided by Abdullah for the team on Telegram 2026-11-29 (msg 34648151). Keeps total sales unchanged. Current data has 0 orphans (Data Quality FK orphans = 0); this protects against future data changes. |
+| 6 | **SCD Type 1 (overwrite) for all dimensions** | Olist is a static historical extract; no change tracking is required. The model can be upgraded to Type 2 later without changing the fact. |
+
+## 2. Star schema overview
+
+- **Fact table:** `Fact_Sales`
+- **Dimensions:** `Dim_Date`, `Dim_Product`, `Dim_Customer`, `Dim_Store`
+- **Surrogate keys:** deterministic `xxhash64` hash of the natural key. Re-running the same batch reproduces identical keys, so reloads are idempotent and never create duplicates.
+
+- **Unknown member:** every dimension has one fixed row with surrogate key `-1` (`Dim_Product`: product_id `UNKNOWN`, category `Unknown`; `Dim_Customer` and `Dim_Store`: natural key `UNKNOWN`; `Dim_Date`: null date, labels `Unknown`). A fact row whose FK has no match in its dimension is assigned `-1`, so the fact keeps every row and sales sums equal Silver. Power BI shows these rows as `Unknown`.
+
+See `star_schema_diagram.png` for the visual.
+
+## 3. Fact_Sales
+
+**Grain:** one row per order item (`order_id` + `order_item_id`).
+
+| Column | Type | Description |
+|--------|------|-------------|
+| sales_key | bigint (PK) | Surrogate key: xxhash64(order_id, order_item_id) |
+| date_key | int (FK) | To Dim_Date, from order_purchase_timestamp, format yyyymmdd |
+| product_key | bigint (FK) | To Dim_Product |
+| customer_key | bigint (FK) | To Dim_Customer |
+| store_key | bigint (FK) | To Dim_Store (seller) |
+| order_id | string | Degenerate dimension: natural order id |
+| order_item_id | int | Item sequence within the order |
+| quantity | int | Always 1 (Olist sells one unit per order item) |
+| sales_amount | decimal(12,2) | Item price |
+| freight_value | decimal(12,2) | Shipping charged on the item |
+| net_sales | decimal(12,2) | = price (see decision 2) |
+| order_status | string | Delivered, shipped, etc. (canceled excluded) |
+
+## 4. Dimensions
+
+### Dim_Date (generated)
+Generated from the min/max of `order_purchase_timestamp`. One row per calendar day.
+
+| Column | Type | Description |
+|--------|------|-------------|
+| date_key | int (PK) | yyyymmdd |
+| date | date | Calendar date |
+| year, quarter, month, day | int | Date parts |
+| month_name, weekday | string | Labels for Power BI axes |
+
+### Dim_Product (SCD Type 1)
+
+| Column | Type | Description |
+|--------|------|-------------|
+| product_key | bigint (PK) | xxhash64(product_id) |
+| product_id | string | Natural key |
+| category | string | English category name (from translation table, falls back to Portuguese) |
+| product_weight_g, product_length_cm, product_height_cm, product_width_cm | numeric | Physical attributes |
+
+### Dim_Customer (SCD Type 1)
+
+| Column | Type | Description |
+|--------|------|-------------|
+| customer_key | bigint (PK) | xxhash64(customer_id) |
+| customer_id | string | Natural key (per-order id in Olist) |
+| customer_unique_id | string | Stable id of the real person across orders |
+| customer_city, customer_state, customer_zip_code_prefix | string | Geography for regional analysis |
+
+### Dim_Store (SCD Type 1, from sellers - decision 1)
+
+| Column | Type | Description |
+|--------|------|-------------|
+| store_key | bigint (PK) | xxhash64(seller_id) |
+| seller_id | string | Natural key |
+| store_city, store_state, store_zip_code_prefix | string | Seller geography, renamed to store_* for the model |
+
+## 5. Data quality & reconciliation rules
+
+Implemented in `gold_reconciliation_tests.ipynb` (fails loudly on any violation):
+
+1. **PK uniqueness** on all five Gold tables.
+2. **Grain check:** no duplicate (order_id, order_item_id) in Fact_Sales.
+3. **Referential integrity:** zero orphan FKs (fact anti-join each dimension = 0 rows). Each dimension must contain exactly one Unknown row (`-1`). The notebook also **reports** how many fact rows point to Unknown per key (expected 0). This count is informational and does not fail the run.
+4. **Row-count reconciliation:** Fact_Sales rows = Silver order_items joined to non-canceled orders.
+5. **Revenue reconciliation:** sum(sales_amount) matches Silver within 0.01.
+6. **Freight reconciliation:** sum(freight_value) matches Silver within 0.01.
+7. **Null checks:** no null keys or measures in the fact.
+
+## 6. Build & storage layout
+
+- Build: `silver_to_gold.ipynb` (PySpark, Synapse Spark pool; overwrite mode, idempotent).
+- Storage account / container (per Silver Data Contract v1.5): `stretaildatalake01` / `retail-data` on ADLS Gen2.
+- Silver batch consumed by both notebooks: `batch_date = 2026-01-01` (confirmed from the audit and reports).
+- Silver inputs (contract layout, Parquet partitioned by `batch_date`, no underscore):
+  `02-processed/sales/orders`, `02-processed/sales/order_items`, `02-processed/products/products`,
+  `02-processed/products/product_category_translation`, `02-processed/customers/customers`,
+  `02-processed/stores/sellers`. Every Silver read filters on one `batch_date` so batches never mix.
+- Gold output: Parquet, first run to the isolated smoke-test path `06-tmp/gold_smoke_test/`,
+  then production `03-curated/` once reconciliation passes:
+  `fact_sales/`, `dim_product/`, `dim_customer/`, `dim_store/`, `dim_date/`
+- Consumption: Synapse serverless SQL external tables / views over `03-curated/`, then Power BI Import mode (Member 6).
+- The 775 orders without items never enter Fact_Sales: the grain starts from `order_items`, so the inner join drops them (Silver contract open decision #8, satisfied by construction).
+
+## 7. Known limitation
+
+The Synapse workspace currently has a **Spark quota of 0 vCores**, so this build has **not been executed on Synapse** and all row counts/reconciliations above are rules, not observed results. Options: (a) wait for the quota increase from the instructor/Azure support, or (b) run the same notebooks on a local PySpark / Colab session over a copy of the Silver data to produce the verification evidence.
