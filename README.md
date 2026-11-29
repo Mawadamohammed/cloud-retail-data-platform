@@ -47,7 +47,8 @@ Silver conventions (`docs/data/silver_data_contract_en.md`, v1.5):
 - 775 orders without items are kept in Silver `orders` (Gold excludes them).
 - A missing product category becomes `unknown` (610 products at source).
 - `geolocation` and `order_reviews` are pending team agreement, gated behind `ALLOW_PENDING`, and are not processed until decided.
-  Latest full run (2026-11-29, batch `2026-01-01`): all 7 active entities processed end to end, rejected = 0 everywhere, all data-quality checks PASS, one WARN (9 zero-value payments in `order_payments`). Run evidence with screenshots: `docs/run_results/README.md`.
+
+Latest full run (2026-11-29, batch `2026-01-01`): all 7 active entities processed end to end, rejected = 0 everywhere, all data-quality checks PASS, one WARN (9 zero-value payments in `order_payments`). Run evidence with screenshots: `docs/run_results/README.md`.
 
 ## Ingestion validation
 
