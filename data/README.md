@@ -20,7 +20,7 @@ https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 | product_category_name_translation.csv | 71 |
 
 ## Where the data lives
-- **Full files:** NOT in this repository. Download them from Kaggle, or read them from the project's Bronze layer (`bronze/olist/`, see `docs/data/data_contract.md`, section 6).
+- **Full files:** NOT in this repository. Download them from Kaggle, or read them from the project's raw layer: `01-raw/<group>/` in container `retail-data` on `stretaildatalake01` (see `docs/data/data_contract.md`, section 6).
 - **`sample/`:** the first 100 rows of each file, for quick local testing only. Do not use it for analysis or reconciliation.
 
 ## Related documents
