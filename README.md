@@ -16,14 +16,16 @@ Team project (DEPI), 6 members. Work in progress.
 ## Repository layout
 
 ```
-data/sample/                          first 100 rows of each source CSV (local testing only)
-data/README.md                        source files and expected row counts
-docs/data/                            data contract, data dictionary, source schema, profiling report, Silver data contract
-docs/screenshots/                     run evidence
-notebooks/                            Synapse notebooks 01-03 (see below)
-pipelines/ingestion/                  ingestion validation script and JSON run logs
-pipelines/pipeline_documentation.md   ingestion design, deviations and open items
-sql/                                  reserved
+data/sample/                        first 100 rows of each source CSV (local testing only)
+data/README.md                      source files and expected row counts
+docs/data/                          data contract, data dictionary, source schema, profiling report, Silver data contract
+docs/screenshots/                   run evidence
+docs/run_results/                   notebook run evidence and README (00-03)
+docs/security.md                    security overview (verified Azure settings)
+notebooks/                          Synapse notebooks (see below)
+pipelines/ingestion/                ingestion validation script and JSON run logs
+pipelines/pipeline_documentation.md ingestion design, deviations and open items
+sql/                                reserved
 ```
 
 ## Dataset
@@ -45,8 +47,7 @@ Silver conventions (`docs/data/silver_data_contract_en.md`, v1.5):
 - 775 orders without items are kept in Silver `orders` (Gold excludes them).
 - A missing product category becomes `unknown` (610 products at source).
 - `geolocation` and `order_reviews` are pending team agreement, gated behind `ALLOW_PENDING`, and are not processed until decided.
-
-Latest full run (2026-11-29, batch `2026-01-01`): all 7 active entities processed end to end, rejected = 0 everywhere, all data-quality checks PASS, one WARN (9 zero-value payments in `order_payments`).
+  Latest full run (2026-11-29, batch `2026-01-01`): all 7 active entities processed end to end, rejected = 0 everywhere, all data-quality checks PASS, one WARN (9 zero-value payments in `order_payments`). Run evidence with screenshots: `docs/run_results/README.md`.
 
 ## Ingestion validation
 
@@ -55,6 +56,7 @@ Latest full run (2026-11-29, batch `2026-01-01`): all 7 active entities processe
 ## Security and cost
 
 - No secrets in this repository: no SAS tokens, account keys or connection strings. Cloud access runs through the Synapse managed identity; the local validation script reads credentials from environment variables.
+- Full security overview, verified Azure settings and recommended hardening: `docs/security.md`.
 - Budget alert `retail-budget` (20 USD/month) is configured on the subscription. An alert notifies but does not cap spend, so Cost Management should be checked while Spark work runs.
 - The Spark pool auto-pauses after 5 idle minutes to limit vCore-hour billing.
 
