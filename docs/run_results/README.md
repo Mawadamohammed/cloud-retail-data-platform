@@ -31,7 +31,7 @@ Result: 99,441 rows and 8 columns profiled. All referential integrity checks ret
 ![00 validation summary](00_validation_summary.png)
 ![01 integrity checks](01_orders_integrity_checks.png)
 
-## 02_bronze_to_silver
+## 02 - Bronze to Silver
 
 | File | What it shows |
 |------|---------------|
@@ -39,7 +39,7 @@ Result: 99,441 rows and 8 columns profiled. All referential integrity checks ret
 | `02_orders_reconciliation.png` | Row counts: input = 99,441, valid = 99,441, rejected = 0 |
 | `02_orders_rejections.png` | Rejection reason distribution (empty, because no rows were rejected) |
 
-## 03_data_quality
+## 03 - Data Quality
 
 | File | What it shows |
 |------|---------------|
