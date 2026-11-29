@@ -19,13 +19,13 @@ This document describes how the raw Olist data reaches the Bronze layer and how 
 
 ## 3. Bronze location
 
-- Storage account: `euidatapipe01` (flat Blob storage, ADLS Gen2 not enabled)
-- Container: `ingestion`
-- Folder: `bronze/olist/`
-- Path pattern: `wasbs://ingestion@euidatapipe01.blob.core.windows.net/bronze/olist/<file>.csv`
-- Next layers (same container): `silver/`, then `gold/`
+- Storage account: `stretaildatalake01` (ADLS Gen2)
+- Container: `retail-data`
+- Folders: `01-raw/<group>/` (sales, products, customers, stores, pending). Full mapping in `docs/data/data_contract.md`, section 6.
+- Path pattern: `abfss://retail-data@stretaildatalake01.dfs.core.windows.net/01-raw/<group>/<file>.csv`
+- Next layers: `02-processed/` (Silver), `03-curated/` (Gold), `04-quarantine/`, `05-audit/`
 
-Access is through a SAS token that is shared privately within the team. **The token must never be committed to GitHub**, written in notebooks, or placed in any file in this repository.
+Synapse reaches the storage through its Managed Identity. The validation script runs from a local machine and uses a SAS token or an Azure login. **No token is ever committed to GitHub or written in any file in this repository.**
 
 ## 4. Files and expected row counts
 
@@ -45,7 +45,7 @@ Expected counts come from the profiling of the original Kaggle files (`docs/data
 
 ## 5. How ingestion was done
 
-The 9 files were uploaded to `bronze/olist/` by the infrastructure side of the team, from the original Kaggle download, without modification. Member 2 did not upload them directly. The upload is verified by the validation script below.
+The 9 files were downloaded from Kaggle and uploaded to `01-raw/<group>/` by Member 4, without modification. Member 2 verifies the upload with the validation script (section 6) and records the result in the ingestion log.
 
 ## 6. Validation script
 
@@ -55,17 +55,15 @@ For each of the 9 files the script reads the file, counts the rows, compares the
 
 **Run locally** (on the original CSV files):
 
-```powershell
-python pipelines\ingestion\validate_ingestion.py --mode local --path <folder with the CSV files>
-```
+    python pipelines\ingestion\validate_ingestion.py --mode local --path <folder with the CSV files> --batch-date <YYYY-MM-DD>
 
 **Run against Bronze on Azure:**
 
-```powershell
-pip install azure-storage-blob
-$env:AZURE_SAS = "<token, shared privately>"
-python pipelines\ingestion\validate_ingestion.py --mode cloud
-```
+    pip install azure-storage-blob azure-identity
+    $env:AZURE_SAS = "<token, shared privately>"     # or sign in with: az login
+    python pipelines\ingestion\validate_ingestion.py --mode cloud --batch-date <YYYY-MM-DD>
+
+The script exits with code 1 if any file is not `SUCCESS`.
 
 **Statuses**
 
@@ -89,13 +87,17 @@ Each run writes `pipelines/ingestion/ingestion_log_<run_id>.json`, with one reco
 | actual_rows | Row count found |
 | status | SUCCESS, MISMATCH or FAILED |
 | checked_at_utc | Time of the check |
+| batch_date | Batch key (`YYYY-MM-DD`), must equal `BATCH_DATE` in the Silver notebooks |
+| group | Group folder under `01-raw/` |
+| location | Path inside the container (cloud mode) |
 
 ## 8. Latest results
 
 | Run | Mode | Files | Result |
 |---|---|---|---|
-| 20261123T151436Z | local | 9 | 9 SUCCESS |
-| [run id] | cloud (Bronze) | [ ] | [ ] |
+| 20261123T151436Z | local (old script version) | 9 | 9 SUCCESS |
+| 20261129T143000Z | local (new script) | 9 | 9 SUCCESS |
+| [run id] | cloud (`01-raw/`) | 9 | [ ] |
 
 The local run confirms that the original files match the profiling numbers. The cloud run confirms that the files in Bronze match the original files. Evidence: the log files in `pipelines/ingestion/`.
 
@@ -103,10 +105,9 @@ The local run confirms that the original files match the profiling numbers. The 
 
 | Plan | Actual | Reason / status |
 |---|---|---|
-| Synapse Pipeline with Copy Data activity | Python validation script | No Synapse workspace available to Member 2 at this time. Pending decision with Member 1 and Member 3. |
-| ADLS Gen2 with `01-raw/sales/`, `products/`, ... | Blob storage with `bronze/olist/` (one folder) | Storage account is flat Blob. Folder mapping is in the Data Contract, section 6. |
-| `abfss://` paths | `wasbs://` paths | Follows from using Blob storage. Paths change if ADLS Gen2 is enabled later. |
-| Ingestion metadata in `05-audit/ingestion/` | Log files in `pipelines/ingestion/` | Audit folder not agreed yet. To be moved to the storage account once agreed. |
+| Ingestion Pipeline: Synapse Copy Data activity | Python validation script | The Synapse Spark quota is zero, per Member 3's update. A Copy Data pipeline does not use a Spark pool, so building it is still possible. Open: access to the workspace and agreement with Member 3 and Member 1. |
+| Upload by Member 2 | Upload by Member 4 | Agreed in the team. Member 2 verifies the upload. |
+| Ingestion metadata in `05-audit/ingestion/` | Log files in `pipelines/ingestion/` | The log is not yet written to the storage account. Planned once the audit folder permissions are agreed. |
 
 ## 10. Known limitations
 
@@ -116,6 +117,7 @@ The local run confirms that the original files match the profiling numbers. The 
 
 ## 11. Open items
 
-- [ ] Run the script in `cloud` mode and add the result to section 8.
-- [ ] Decision on Synapse: if it becomes available, add a Copy Data pipeline (JSON in `pipelines/ingestion/`) with the same logging fields.
-- [ ] Agree on the audit folder name in the storage account.
+- [ ] Run the script in `cloud` mode after the upload and add the result to section 8.
+- [ ] Agree the `batch_date` value with Member 4.
+- [ ] Decide whether a Copy Data pipeline is built (JSON in `pipelines/ingestion/`, same logging fields) or the script stays as the ingestion check.
+- [ ] Write the log to `05-audit/ingestion/` once permissions are agreed.

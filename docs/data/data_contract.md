@@ -30,19 +30,43 @@ Raw files are kept unchanged, with original names and types.
 
 ## 6. Bronze location (actual)
 
-Container: `ingestion` on storage account `euidatapipe01` (flat Blob, not ADLS Gen2).
-Path pattern: `wasbs://ingestion@euidatapipe01.blob.core.windows.net/bronze/olist/<file>.csv`
+Storage account: `stretaildatalake01` (ADLS Gen2), container: `retail-data`.
+Path pattern: `abfss://retail-data@stretaildatalake01.dfs.core.windows.net/01-raw/<group>/<file>.csv`
 
-All 9 raw files are in one folder, `bronze/olist/`, unchanged:
+Raw files are kept unchanged, with their original names.
 
-| Logical group | Files |
+| Group folder | Files |
 |---|---|
-| sales | olist_orders_dataset.csv, olist_order_items_dataset.csv, olist_order_payments_dataset.csv |
-| products | olist_products_dataset.csv, product_category_name_translation.csv |
-| customers | olist_customers_dataset.csv |
-| stores (sellers) | olist_sellers_dataset.csv |
-| pending agreement | olist_order_reviews_dataset.csv, olist_geolocation_dataset.csv |
+| `01-raw/sales/` | olist_orders_dataset.csv, olist_order_items_dataset.csv, olist_order_payments_dataset.csv |
+| `01-raw/products/` | olist_products_dataset.csv, product_category_name_translation.csv |
+| `01-raw/customers/` | olist_customers_dataset.csv |
+| `01-raw/stores/` | olist_sellers_dataset.csv |
+| `01-raw/pending/` | olist_order_reviews_dataset.csv, olist_geolocation_dataset.csv (pending agreement) |
 
-Next layers (same container): `silver/`, then `gold/`.
-Access tokens are shared privately and must never be committed to GitHub.
-Note: if ADLS Gen2 is enabled later, paths change from `wasbs://` to `abfss://`.
+Other layers in the same container:
+
+| Layer | Path |
+|---|---|
+| Silver | `02-processed/<group>/<entity>/` |
+| Gold | `03-curated/<table>/` |
+| Quarantine | `04-quarantine/<group>/<entity>/` |
+| Audit | `05-audit/` |
+
+Access: Synapse uses its Managed Identity. No SAS tokens or keys in code or on GitHub.
+The Silver layer rules are in `docs/data/silver_data_contract.md`. If anything conflicts, this document is the reference for names, types and decisions.
+
+## 7. Pending decisions
+
+| # | Decision | Owner | Status |
+|---|---|---|---|
+| 1 | Net Sales definition: does it include `freight_value`? | Member 5 | Open |
+| 2 | Are `order_reviews` and `geolocation` in project scope? | Member 1 | Open |
+| 3 | Missing product weight/dimensions (2 rows): quarantine or default value? | Member 4 | Open |
+| 4 | `payment_type = not_defined` (3 rows): keep or flag? | Member 4 | Open |
+| 5 | Synapse / ADLS Gen2 availability (affects paths and orchestration) | Member 1, Member 3 | Open |
+| 6 | Category `unknown` (610 products) has no row in the translation table | Member 4, Member 5 | Open: add a manual `unknown` row, or use a left join in Gold |
+
+## 8. Null handling (agreed defaults)
+- Delivery/approval dates in `orders`: keep NULL (not an error).
+- `product_category_name` NULL → `unknown`.
+- A record is quarantined (with a reason) if: `order_id`, `product_id`, `seller_id` or `customer_id` is NULL or has no matching parent record.
