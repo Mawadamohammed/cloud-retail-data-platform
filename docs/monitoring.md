@@ -66,3 +66,22 @@ Known WARN in the latest full run: 9 rows in `order_payments` have `payment_valu
 ## 6. Cost
 
 One short Spark session on the existing `sparkretail` pool (Small, auto-pause after 5 idle minutes): about fifteen small Parquet reads and no write. The cost comes from the session time. Stop the session after the run. The measured cost is not recorded here yet; see `docs/cost_report.md` for how to read it.
+
+
+## 7. Latest health check
+
+Run of `notebooks/07_pipeline_health.ipynb` on Synapse on 2026-11-30 for batch `2026-01-01`. All cells ran without errors. The audit results it read were last saved on 2026-11-29 (last checked column).
+
+| Entity | Status | Input rows | Valid rows | Rejected rows | Reconciles | WARN checks |
+|---|---|---:|---:|---:|---|---:|
+| orders | PASS | 99,441 | 99,441 | 0 | true | 0 |
+| order_items | PASS | 112,650 | 112,650 | 0 | true | 0 |
+| order_payments | WARN | 103,886 | 103,886 | 0 | true | 1 |
+| customers | PASS | 99,441 | 99,441 | 0 | true | 0 |
+| products | PASS | 32,951 | 32,951 | 0 | true | 0 |
+| sellers | PASS | 3,095 | 3,095 | 0 | true | 0 |
+| product_category_translation | PASS | 71 | 71 | 0 | true | 0 |
+| Total | | 451,535 | 451,535 | 0 | | 1 |
+
+The counts match the run results in `docs/run_results/README.md`. The WARN on `order_payments` is consistent with the known warning there: 9 rows have `payment_value = 0`, which the contract allows (see section 4 of this page).
+
