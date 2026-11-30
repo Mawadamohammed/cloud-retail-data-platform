@@ -23,7 +23,7 @@ This document describes how the raw Olist data reaches the Bronze layer and how 
 - Container: `retail-data`
 - Folders: `01-raw/<group>/` (sales, products, customers, stores, pending). Full mapping in `docs/data/data_contract.md`, section 6.
 - Path pattern: `abfss://retail-data@stretaildatalake01.dfs.core.windows.net/01-raw/<group>/<file>.csv`
-- Next layers: `02-processed/` (Silver), `03-curated/` (Gold, planned), `04-quarantine/`, `05-audit/`
+- Next layers: `02-processed/` (Silver), `03-curated/` (Gold, published), `04-quarantine/`, `05-audit/`
 
 Synapse reaches the storage through its Managed Identity. The validation script runs from a local machine and uses a SAS token or an Azure login. **No token is ever committed to GitHub or written in any file in this repository.**
 
