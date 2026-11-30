@@ -102,12 +102,20 @@ Prerequisites (Azure portal, resource group `rg-retail-data-platform`):
 - No secrets in this repository. Cloud access runs through the Synapse managed identity. Details: `docs/security.md`.
 - Budget `retail-budget` (20 USD/month, resource group scope, email alerts at 50, 80 and 100 percent) notifies but does not cap spend. The Spark pool auto-pauses after 5 idle minutes.
   
+Documentation:
+
+- [Data lineage](docs/lineage.md): Bronze to Silver to Gold flow, notebooks, paths and keys, with diagrams.
+- [Business insights](docs/insights.md): five queries over the Gold tables, with results.
+- [Cost report](docs/cost_report.md): Azure spend, cost drivers and controls.
+- [Architecture decision records](docs/adr/README.md): the main design decisions and their reasons.
+- [Security overview](docs/security.md), [dimensional model](docs/dimensional_model_documentation.md) and [run results](docs/run_results/README.md).
+
 Repository layout:
 
 ```
 data/sample/                        first 100 rows of each source CSV
-docs/                               data contract, dictionary, security, run evidence
-notebooks/                          Synapse notebooks 00 to 05
+docs/                               data contract, dictionary, security, run evidence, lineage, insights, cost report, ADRs
+notebooks/                          Synapse notebooks 00 to 06
 pipelines/ingestion/                ingestion validation script and JSON run logs
 sql/                                reserved
 ```
