@@ -5,7 +5,7 @@
 ![Azure](https://img.shields.io/badge/Microsoft_Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
 ![Synapse](https://img.shields.io/badge/Synapse_Analytics-5B8CFF?style=for-the-badge)
 ![PySpark](https://img.shields.io/badge/PySpark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white)
-![Status](https://img.shields.io/badge/Gold_layer-in_progress-F5C542?style=for-the-badge)
+![Status](https://img.shields.io/badge/Gold_layer-published_and_verified-2EA44F?style=for-the-badge)
 
 **[Overview](#overview) · [Architecture](#architecture) · [Layers](#layers) · [Dataset](#dataset) · [Star schema](#star-schema) · [Design choices](#design-choices) · [Run evidence](#run-evidence) · [How to run](#how-to-run)**
 
@@ -16,7 +16,7 @@
 <a id="overview"></a>
 <img src="assets/h_overview.svg" alt="Overview" width="100%"/>
 
-End-to-end data engineering project on Microsoft Azure. The Olist Brazilian e-commerce dataset lands as raw CSV files in an ADLS Gen2 data lake, is profiled and transformed into a governed Silver layer with PySpark on Azure Synapse Analytics, and is prepared for a Gold dimensional model.
+End-to-end data engineering project on Microsoft Azure. The Olist Brazilian e-commerce dataset lands as raw CSV files in an ADLS Gen2 data lake, is profiled and transformed into a governed Silver layer with PySpark on Azure Synapse Analytics, and is published as a Gold star schema in `03-curated`.
 
 Team project (DEPI), 6 members. Work in progress.
 
@@ -26,7 +26,7 @@ Team project (DEPI), 6 members. Work in progress.
 <img src="assets/flow_3d.svg" alt="Data flow from Olist CSV through Bronze, Silver and Gold" width="100%"/>
 
 - **Storage:** ADLS Gen2 account `stretaildatalake01` (hierarchical namespace on), container `retail-data`, resource group `rg-retail-data-platform` (Poland Central).
-- **Zones:** `01-raw` (Bronze), `02-processed` (Silver, parquet), `04-quarantine` (rejected records with reason codes), `05-audit` (profiling, reconciliation and data-quality results).
+- **Zones:** `01-raw` (Bronze), `02-processed` (Silver, parquet), `04-quarantine` (rejected records with reason codes), `05-audit` (profiling, reconciliation and data-quality results), `03-curated` (Gold star schema, parquet).
 - **Compute:** Synapse workspace `synapse-retail-mwd`, Spark pool `sparkretail` (Small, auto-pause after 5 minutes).
 - **Access:** the workspace managed identity holds Storage Blob Data Contributor on the container. No account keys or SAS tokens are stored in this repository.
 
@@ -71,6 +71,8 @@ Olist Brazilian E-Commerce Public Dataset (Kaggle): 9 CSV files, about 100k orde
 
 Latest full run (2026-11-29, batch `2026-01-01`): all 7 active entities processed end to end, rejected = 0 everywhere, all data-quality checks PASS, one WARN (9 zero-value payments in `order_payments`). Screenshots below are from `docs/run_results/` (00 covers the 9 source files; 01 to 03 show the `orders` entity).
 
+Gold (2026-11-30, batch `2026-01-01`): notebook `04_silver_to_gold.ipynb` built the star schema into `03-curated` (`fact_sales` 112,108 rows, 0 rows pointing to an Unknown dimension key) and `05_gold_reconciliation_tests.ipynb` passed all checks: `fact_sales` row count equals valid Silver `order_items` (112,108), revenue 13,496,408.43 and freight 2,241,259.09 match Silver.
+
 <img src="assets/evidence_3d.svg" alt="Synapse run evidence" width="100%"/>
 
 <a id="how-to-run"></a>
@@ -98,14 +100,24 @@ Prerequisites (Azure portal, resource group `rg-retail-data-platform`):
 
 - `pipelines/ingestion/validate_ingestion.py` checks per-file row counts of the 9 CSVs against `data/README.md` and writes a JSON log per run.
 - No secrets in this repository. Cloud access runs through the Synapse managed identity. Details: `docs/security.md`.
-- Budget alert `retail-budget` (20 USD/month) notifies but does not cap spend. The Spark pool auto-pauses after 5 idle minutes.
+- Budget `retail-budget` (20 USD/month, resource group scope, email alerts at 50, 80 and 100 percent) notifies but does not cap spend. The Spark pool auto-pauses after 5 idle minutes.
+  
+Documentation:
+
+- [Data lineage](docs/lineage.md): Bronze to Silver to Gold flow, notebooks, paths and keys, with diagrams.
+- [Business insights](docs/insights.md): five queries over the Gold tables, with results.
+- [Cost report](docs/cost_report.md): Azure spend, cost drivers and controls.
+- [Pipeline monitoring](docs/monitoring.md): how to check the health of a batch with the health check notebook.
+- [Incremental loading](docs/incremental_loading.md): how batches are handled today and a design for incremental loads (not implemented).
+- [Architecture decision records](docs/adr/README.md): the main design decisions and their reasons.
+- [Security overview](docs/security.md), [dimensional model](docs/dimensional_model_documentation.md) and [run results](docs/run_results/README.md).
 
 Repository layout:
 
 ```
 data/sample/                        first 100 rows of each source CSV
-docs/                               data contract, dictionary, security, run evidence
-notebooks/                          Synapse notebooks 00 to 05
+docs/                               data contract, dictionary, security, run evidence, lineage, insights, cost report, ADRs
+notebooks/                          Synapse notebooks 00 to 07
 pipelines/ingestion/                ingestion validation script and JSON run logs
 sql/                                reserved
 ```

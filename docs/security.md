@@ -1,6 +1,6 @@
 # Security Overview
 
-Scope: Azure resources of the Cloud Retail Data Platform (resource group `rg-retail-data-platform`, storage account `stretaildatalake01`, Synapse workspace `synapse-retail-mwd`). Settings below were verified in the Azure portal on 2026-11-29.
+Scope: Azure resources of the Cloud Retail Data Platform (resource group `rg-retail-data-platform`, storage account `stretaildatalake01`, Synapse workspace `synapse-retail-mwd`). Settings below were verified in the Azure portal on 2026-11-29, except the budget in section 3, which was created on 2026-11-30.
 
 ## 1. Identity and access
 
@@ -31,7 +31,7 @@ Notebooks access the lake through ABFSS with the workspace Managed Identity. No 
 
 ## 3. Cost and abuse protection
 
-A monthly budget alert (`retail-budget`, 20 USD) notifies the owner when spending approaches the limit. It sends notifications only and does not stop resources.
+A monthly budget (`retail-budget`, 20 USD, resource group scope) emails the owner when actual cost reaches 50, 80 and 100 percent of the limit. It was created on 2026-11-30. It sends notifications only, has no action group and does not stop resources.
 
 ## 4. Known limitations and recommended hardening
 

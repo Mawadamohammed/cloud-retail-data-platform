@@ -1,0 +1,136 @@
+name: CI
+
+# Read-only checks. No deployment, no Azure credentials, no secrets, no write access.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Repository checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Notebooks are valid JSON and notebook format
+        run: |
+          python3 - <<'PY'
+          import glob, json, sys
+          files = sorted(glob.glob("notebooks/*.ipynb"))
+          if not files:
+              sys.exit("No notebooks found in notebooks/")
+          bad = 0
+          for f in files:
+              try:
+                  with open(f, encoding="utf-8") as fh:
+                      nb = json.load(fh)
+                  assert isinstance(nb, dict), "top level is not an object"
+                  assert isinstance(nb.get("nbformat"), int), "missing nbformat"
+                  assert isinstance(nb.get("metadata"), dict), "missing metadata"
+                  cells = nb.get("cells")
+                  assert isinstance(cells, list), "missing cells list"
+                  for i, c in enumerate(cells):
+                      assert c.get("cell_type") in ("code", "markdown", "raw"), f"cell {i}: bad cell_type"
+                      assert isinstance(c.get("source"), (str, list)), f"cell {i}: missing source"
+                  print(f"OK   {f} ({len(cells)} cells)")
+              except Exception as e:
+                  bad += 1
+                  print(f"FAIL {f}: {e}")
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: No secrets in the repository
+        run: |
+          python3 - <<'PY'
+          import re, subprocess, sys
+          PATTERNS = {
+              "Azure storage account key": r"AccountKey=[A-Za-z0-9+/=]{20,}",
+              "Azure connection string": r"DefaultEndpointsProtocol=https?;",
+              "Azure shared access key": r"SharedAccessKey=[A-Za-z0-9+/=]{10,}",
+              "SAS token signature": r"[?&]sig=[A-Za-z0-9%+/=]{20,}",
+              "SAS token (sv + sig)": r"sv=20\d\d-\d\d-\d\d&[^\s\"']*sig=",
+              "JSON Web Token": r"eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}",
+              "Private key block": r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
+              "GitHub token": r"\bgh[pousr]_[A-Za-z0-9]{36,}\b",
+              "GitHub fine-grained token": r"\bgithub_pat_[A-Za-z0-9_]{50,}\b",
+              "AWS access key id": r"\bAKIA[0-9A-Z]{16}\b",
+              "Hard-coded password or secret": r"(?i)\b(password|passwd|secret|client_secret|api[_-]?key)\b\s*[:=]\s*[\"'][^\"'\s]{8,}[\"']",
+          }
+          SKIP_PREFIXES = ("data/sample/",)
+          SKIP_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".pdf", ".zip", ".parquet")
+          files = subprocess.run(["git", "ls-files", "-z"], capture_output=True, check=True).stdout.decode().split("\0")
+          hits = 0
+          scanned = 0
+          for f in files:
+              if not f or f.startswith(SKIP_PREFIXES) or f.lower().endswith(SKIP_SUFFIXES):
+                  continue
+              try:
+                  text = open(f, encoding="utf-8").read()
+              except (UnicodeDecodeError, FileNotFoundError, IsADirectoryError):
+                  continue
+              scanned += 1
+              for lineno, line in enumerate(text.splitlines(), 1):
+                  for name, pat in PATTERNS.items():
+                      if re.search(pat, line):
+                          hits += 1
+                          print(f"{f}:{lineno}: possible {name} (value not shown)")
+          print(f"Scanned {scanned} text files, {hits} possible secret(s).")
+          sys.exit(1 if hits else 0)
+          PY
+
+      - name: README links and assets exist
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          from urllib.parse import unquote
+          README = "README.md"
+          text = open(README, encoding="utf-8").read()
+          in_code = False
+          body = []
+          for line in text.splitlines():
+              if line.lstrip().startswith("```"):
+                  in_code = not in_code
+                  continue
+              if not in_code:
+                  body.append(line)
+          body = "\n".join(body)
+          body_nocode = re.sub(r"`[^`\n]*`", "", body)
+          targets = re.findall(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)", body_nocode)
+          targets += re.findall(r"""(?:src|href)=["']([^"']+)["']""", body_nocode)
+          ids = set(re.findall(r"""<a\s+(?:id|name)=["']([^"']+)["']""", body))
+          def slug(h):
+              h = re.sub(r"[`*_]", "", h.strip().lower())
+              h = re.sub(r"[^\w\- ]", "", h)
+              return h.replace(" ", "-")
+          for m in re.finditer(r"^#{1,6}\s+(.+?)\s*#*\s*$", body, re.M):
+              ids.add(slug(m.group(1)))
+          bad = 0
+          checked = 0
+          for t in sorted(set(targets)):
+              if re.match(r"^(https?:|mailto:|data:)", t):
+                  continue
+              checked += 1
+              if t.startswith("#"):
+                  if t[1:] not in ids:
+                      bad += 1
+                      print(f"MISSING anchor: {t}")
+                  continue
+              path = unquote(t.split("#")[0].split("?")[0])
+              if not os.path.exists(path):
+                  bad += 1
+                  print(f"MISSING file: {path}")
+          print(f"Checked {checked} relative links and anchors in {README}, {bad} problem(s).")
+          sys.exit(1 if bad else 0)
+          PY

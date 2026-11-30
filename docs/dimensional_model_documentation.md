@@ -106,13 +106,11 @@ Implemented in `gold_reconciliation_tests.ipynb` (fails loudly on any violation)
   `02-processed/sales/orders`, `02-processed/sales/order_items`, `02-processed/products/products`,
   `02-processed/products/product_category_translation`, `02-processed/customers/customers`,
   `02-processed/stores/sellers`. Every Silver read filters on one `batch_date` so batches never mix.
-- Gold output: Parquet, first run to the isolated smoke-test path `06-tmp/gold_smoke_test/`,
-  then production `03-curated/` once reconciliation passes:
+- Gold output: Parquet in `03-curated/` (the first run used the isolated smoke-test path `06-tmp/gold_smoke_test/`; the production run wrote to `03-curated/`):
   `fact_sales/`, `dim_product/`, `dim_customer/`, `dim_store/`, `dim_date/`
 - Consumption: Synapse serverless SQL external tables / views over `03-curated/`, then Power BI Import mode (Member 6).
 - The 775 orders without items never enter Fact_Sales: the grain starts from `order_items`, so the inner join drops them (Silver contract open decision #8, satisfied by construction).
 
-## 7. Known limitation
+## 7. Run status
 
-The Synapse workspace currently has a **Spark quota of 0 vCores**, so this build has **not been executed on Synapse** and all row counts/reconciliations above are rules, not observed results. Options: (a) wait for the quota increase from the instructor/Azure support, or (b) run the same notebooks on a local PySpark / Colab session over a copy of the Silver data to produce the verification evidence.
-
+Built and verified on Synapse (Spark pool `sparkretail`) from the Silver batch `2026-01-01`, then published to `03-curated/` on 2026-11-30. Observed results: `fact_sales` has 112,108 rows and 0 rows point to an Unknown dimension key. `05_gold_reconciliation_tests.ipynb` passed all checks: the Fact row count equals the valid Silver `order_items` count (112,108), and `sum(sales_amount)` (13,496,408.43) and `sum(freight_value)` (2,241,259.09) match Silver.
