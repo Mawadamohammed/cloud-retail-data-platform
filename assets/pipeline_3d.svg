@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1012 300" width="1012" height="300">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050b1a"/><stop offset=".55" stop-color="#0a1633"/><stop offset="1" stop-color="#0b1d3f"/></linearGradient>
+<linearGradient id="tt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fd0ff"/><stop offset=".5" stop-color="#5b8cff"/><stop offset="1" stop-color="#b58bff"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14264f"/><stop offset="1" stop-color="#0a1633"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+<pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#5b8cff" opacity=".25"/></pattern>
+
+</defs>
+<rect width="1012" height="300" rx="14" fill="url(#bg)"/><rect width="1012" height="300" rx="14" fill="url(#dots)"/>
+<line x1="95" y1="120" x2="920" y2="120" stroke="#6fb2ff" stroke-width="3" stroke-opacity=".3"/>
+<line x1="95" y1="120" x2="920" y2="120" stroke="#bfe6ff" stroke-width="3" stroke-dasharray="10 14"><animate attributeName="stroke-dashoffset" values="48;0" dur="1.5s" repeatCount="indefinite"/></line>
+<circle r="6" fill="#fff" filter="url(#glow)"><animateMotion dur="6s" begin="0.0s" repeatCount="indefinite" path="M95,120 L920,120"/></circle>
+<circle r="6" fill="#fff" filter="url(#glow)"><animateMotion dur="6s" begin="1.2s" repeatCount="indefinite" path="M95,120 L920,120"/></circle>
+<circle r="6" fill="#fff" filter="url(#glow)"><animateMotion dur="6s" begin="2.4s" repeatCount="indefinite" path="M95,120 L920,120"/></circle>
+<circle r="6" fill="#fff" filter="url(#glow)"><animateMotion dur="6s" begin="3.5999999999999996s" repeatCount="indefinite" path="M95,120 L920,120"/></circle>
+<circle r="6" fill="#fff" filter="url(#glow)"><animateMotion dur="6s" begin="4.8s" repeatCount="indefinite" path="M95,120 L920,120"/></circle>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" begin="0.0s" repeatCount="indefinite"/>
+<ellipse cx="95" cy="132.5" rx="36.0" ry="12.0" fill="#5fe3c0" opacity=".35" filter="url(#soft)"/>
+<polygon points="65,89.0 95,104.0 95,131.0 65,116.0" fill="#2a9c80"/>
+<polygon points="95,104.0 125,89.0 125,116.0 95,131.0" fill="#1f7560"/>
+<polygon points="95,74.0 125,89.0 95,104.0 65,89.0" fill="#5fe3c0" stroke="#fff" stroke-opacity=".6"/>
+</g>
+<text x="95" y="105" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="900" fill="#0a1633">00</text>
+<text x="95" y="190" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="12.5" fill="#5fe3c0">validate_ingestion</text>
+<text x="95" y="208" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#8fa6d4">done</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+<ellipse cx="260" cy="132.5" rx="36.0" ry="12.0" fill="#6aa8ff" opacity=".35" filter="url(#soft)"/>
+<polygon points="230,89.0 260,104.0 260,131.0 230,116.0" fill="#2f5fcf"/>
+<polygon points="260,104.0 290,89.0 290,116.0 260,131.0" fill="#22449a"/>
+<polygon points="260,74.0 290,89.0 260,104.0 230,89.0" fill="#6aa8ff" stroke="#fff" stroke-opacity=".6"/>
+</g>
+<text x="260" y="105" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="900" fill="#0a1633">01</text>
+<text x="260" y="190" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="12.5" fill="#6aa8ff">data_profiling</text>
+<text x="260" y="208" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#8fa6d4">done</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" begin="1.0s" repeatCount="indefinite"/>
+<ellipse cx="425" cy="132.5" rx="36.0" ry="12.0" fill="#9fd4ff" opacity=".35" filter="url(#soft)"/>
+<polygon points="395,89.0 425,104.0 425,131.0 395,116.0" fill="#8b97ab"/>
+<polygon points="425,104.0 455,89.0 455,116.0 425,131.0" fill="#667186"/>
+<polygon points="425,74.0 455,89.0 425,104.0 395,89.0" fill="#cfd8e6" stroke="#fff" stroke-opacity=".6"/>
+</g>
+<text x="425" y="105" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="900" fill="#0a1633">02</text>
+<text x="425" y="190" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="12.5" fill="#9fd4ff">bronze_to_silver</text>
+<text x="425" y="208" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#8fa6d4">done</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+<ellipse cx="590" cy="132.5" rx="36.0" ry="12.0" fill="#b58bff" opacity=".35" filter="url(#soft)"/>
+<polygon points="560,89.0 590,104.0 590,131.0 560,116.0" fill="#7a52c7"/>
+<polygon points="590,104.0 620,89.0 620,116.0 590,131.0" fill="#5a3a98"/>
+<polygon points="590,74.0 620,89.0 590,104.0 560,89.0" fill="#b58bff" stroke="#fff" stroke-opacity=".6"/>
+</g>
+<text x="590" y="105" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="900" fill="#0a1633">03</text>
+<text x="590" y="190" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="12.5" fill="#b58bff">data_quality</text>
+<text x="590" y="208" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#8fa6d4">done</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" begin="2.0s" repeatCount="indefinite"/>
+<ellipse cx="755" cy="132.5" rx="36.0" ry="12.0" fill="#ffcf4a" opacity=".35" filter="url(#soft)"/>
+<polygon points="725,89.0 755,104.0 755,131.0 725,116.0" fill="#c4902a"/>
+<polygon points="755,104.0 785,89.0 785,116.0 755,131.0" fill="#98691a"/>
+<polygon points="755,74.0 785,89.0 755,104.0 725,89.0" fill="#ffd15a" stroke="#fff" stroke-opacity=".6"/>
+</g>
+<text x="755" y="105" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="900" fill="#0a1633">04</text>
+<text x="755" y="190" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="12.5" fill="#ffcf4a">silver_to_gold</text>
+<text x="755" y="208" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#8fa6d4">in progress</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" begin="2.5s" repeatCount="indefinite"/>
+<ellipse cx="920" cy="132.5" rx="36.0" ry="12.0" fill="#ffcf4a" opacity=".35" filter="url(#soft)"/>
+<polygon points="890,89.0 920,104.0 920,131.0 890,116.0" fill="#c4902a"/>
+<polygon points="920,104.0 950,89.0 950,116.0 920,131.0" fill="#98691a"/>
+<polygon points="920,74.0 950,89.0 920,104.0 890,89.0" fill="#ffd15a" stroke="#fff" stroke-opacity=".6"/>
+</g>
+<text x="920" y="105" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="900" fill="#0a1633">05</text>
+<text x="920" y="190" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="12.5" fill="#ffcf4a">gold_reconciliation</text>
+<text x="920" y="208" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#8fa6d4">in progress</text>
+<text x="40" y="44" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="4" fill="#7fb5ff">RUN ORDER</text>
+<text x="506.0" y="262" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#b6c6e6">Notebooks 01 to 03 run once per entity: set ENTITY, run 01, then 02, then 03, repeat for the next entity.</text>
+<text x="506.0" y="282" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="12" fill="#6f86b8">Synapse Studio · Spark pool sparkretail · BATCH_DATE 2026-01-01</text>
+<rect x="1" y="1" width="1010" height="298" rx="14" fill="none" stroke="#2c4f9e" stroke-opacity=".6" stroke-width="2"/>
+</svg>

@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1012 500" width="1012" height="500">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050b1a"/><stop offset=".55" stop-color="#0a1633"/><stop offset="1" stop-color="#0b1d3f"/></linearGradient>
+<linearGradient id="tt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fd0ff"/><stop offset=".5" stop-color="#5b8cff"/><stop offset="1" stop-color="#b58bff"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14264f"/><stop offset="1" stop-color="#0a1633"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+<pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#5b8cff" opacity=".25"/></pattern>
+
+</defs>
+<rect width="1012" height="500" rx="14" fill="url(#bg)"/><rect width="1012" height="500" rx="14" fill="url(#dots)"/>
+<line x1="200" y1="245" x2="275" y2="245" stroke="#6fb2ff" stroke-width="3" stroke-opacity=".35"/>
+<line x1="200" y1="245" x2="275" y2="245" stroke="#bfe6ff" stroke-width="3" stroke-dasharray="10 14"><animate attributeName="stroke-dashoffset" values="48;0" dur="1.5s" repeatCount="indefinite"/></line>
+<circle r="6" fill="#ffffff" filter="url(#glow)"><animateMotion dur="3s" begin="0.0s" repeatCount="indefinite" path="M200,245 L275,245"/></circle>
+<circle r="6" fill="#ffffff" filter="url(#glow)"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite" path="M200,245 L275,245"/></circle>
+<polygon points="275,235 289,245 275,255" fill="#bfe6ff" filter="url(#glow)"/>
+<line x1="435" y1="245" x2="510" y2="245" stroke="#6fb2ff" stroke-width="3" stroke-opacity=".35"/>
+<line x1="435" y1="245" x2="510" y2="245" stroke="#bfe6ff" stroke-width="3" stroke-dasharray="10 14"><animate attributeName="stroke-dashoffset" values="48;0" dur="1.5s" repeatCount="indefinite"/></line>
+<circle r="6" fill="#ffffff" filter="url(#glow)"><animateMotion dur="3s" begin="0.0s" repeatCount="indefinite" path="M435,245 L510,245"/></circle>
+<circle r="6" fill="#ffffff" filter="url(#glow)"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite" path="M435,245 L510,245"/></circle>
+<polygon points="510,235 524,245 510,255" fill="#bfe6ff" filter="url(#glow)"/>
+<line x1="670" y1="245" x2="775" y2="245" stroke="#6fb2ff" stroke-width="3" stroke-opacity=".35"/>
+<line x1="670" y1="245" x2="775" y2="245" stroke="#bfe6ff" stroke-width="3" stroke-dasharray="10 14"><animate attributeName="stroke-dashoffset" values="48;0" dur="1.5s" repeatCount="indefinite"/></line>
+<circle r="6" fill="#ffffff" filter="url(#glow)"><animateMotion dur="3s" begin="0.0s" repeatCount="indefinite" path="M670,245 L775,245"/></circle>
+<circle r="6" fill="#ffffff" filter="url(#glow)"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite" path="M670,245 L775,245"/></circle>
+<polygon points="775,235 789,245 775,255" fill="#bfe6ff" filter="url(#glow)"/>
+<g>
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="6s" begin="1s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+<ellipse cx="400" cy="428" rx="68" ry="25" fill="#ff7a7a" opacity="0.2" filter="url(#soft)"/>
+<polygon points="338,390 400,418 400,430 338,402" fill="#b84444"/>
+<polygon points="400,418 462,390 462,402 400,430" fill="#8a3030"/>
+<polygon points="400,362 462,390 400,418 338,390" fill="#ff7a7a"/>
+<polygon points="400,362 462,390 400,418 338,390" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.3"/>
+<polyline points="338,402 400,430 462,402" fill="none" stroke="#ff7a7a" stroke-width="2" filter="url(#glow)"/>
+<polygon points="400.0,363.9 416.5,371.3 400.0,378.8 383.5,371.3" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.00s" repeatCount="indefinite"/></polygon>
+<polygon points="379.3,373.2 395.9,380.7 379.3,388.1 362.8,380.7" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.90s" repeatCount="indefinite"/></polygon>
+<polygon points="358.7,382.5 375.2,390.0 358.7,397.5 342.1,390.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.80s" repeatCount="indefinite"/></polygon>
+<polygon points="420.7,373.2 437.2,380.7 420.7,388.1 404.1,380.7" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="3.10s" repeatCount="indefinite"/></polygon>
+<polygon points="400.0,382.5 416.5,390.0 400.0,397.5 383.5,390.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.00s" repeatCount="indefinite"/></polygon>
+<polygon points="379.3,391.9 395.9,399.3 379.3,406.8 362.8,399.3" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.90s" repeatCount="indefinite"/></polygon>
+<polygon points="441.3,382.5 457.9,390.0 441.3,397.5 424.8,390.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.20s" repeatCount="indefinite"/></polygon>
+<polygon points="420.7,391.9 437.2,399.3 420.7,406.8 404.1,399.3" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="3.10s" repeatCount="indefinite"/></polygon>
+<polygon points="400.0,401.2 416.5,408.7 400.0,416.1 383.5,408.7" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.00s" repeatCount="indefinite"/></polygon>
+</g>
+<text x="400" y="460" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="800" letter-spacing="2" fill="#ff7a7a">QUARANTINE</text>
+<text x="400" y="478" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="11.5" fill="#b6c6e6">04-quarantine · rejected rows</text>
+<g>
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="6s" begin="1s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+<ellipse cx="790" cy="428" rx="68" ry="25" fill="#b58bff" opacity="0.2" filter="url(#soft)"/>
+<polygon points="728,390 790,418 790,430 728,402" fill="#7a52c7"/>
+<polygon points="790,418 852,390 852,402 790,430" fill="#5a3a98"/>
+<polygon points="790,362 852,390 790,418 728,390" fill="#b58bff"/>
+<polygon points="790,362 852,390 790,418 728,390" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.3"/>
+<polyline points="728,402 790,430 852,402" fill="none" stroke="#b58bff" stroke-width="2" filter="url(#glow)"/>
+<polygon points="790.0,363.9 806.5,371.3 790.0,378.8 773.5,371.3" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.00s" repeatCount="indefinite"/></polygon>
+<polygon points="769.3,373.2 785.9,380.7 769.3,388.1 752.8,380.7" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.90s" repeatCount="indefinite"/></polygon>
+<polygon points="748.7,382.5 765.2,390.0 748.7,397.5 732.1,390.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.80s" repeatCount="indefinite"/></polygon>
+<polygon points="810.7,373.2 827.2,380.7 810.7,388.1 794.1,380.7" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="3.10s" repeatCount="indefinite"/></polygon>
+<polygon points="790.0,382.5 806.5,390.0 790.0,397.5 773.5,390.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.00s" repeatCount="indefinite"/></polygon>
+<polygon points="769.3,391.9 785.9,399.3 769.3,406.8 752.8,399.3" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.90s" repeatCount="indefinite"/></polygon>
+<polygon points="831.3,382.5 847.9,390.0 831.3,397.5 814.8,390.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.20s" repeatCount="indefinite"/></polygon>
+<polygon points="810.7,391.9 827.2,399.3 810.7,406.8 794.1,399.3" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="3.10s" repeatCount="indefinite"/></polygon>
+<polygon points="790.0,401.2 806.5,408.7 790.0,416.1 773.5,408.7" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.00s" repeatCount="indefinite"/></polygon>
+</g>
+<text x="790" y="460" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="800" letter-spacing="2" fill="#b58bff">AUDIT</text>
+<text x="790" y="478" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="11.5" fill="#b6c6e6">05-audit · run results</text>
+<path d="M518,245 C460,305 460,325 410,348" fill="none" stroke="#ff7a7a" stroke-width="2.5" stroke-dasharray="6 8"><animate attributeName="stroke-dashoffset" values="28;0" dur="1.5s" repeatCount="indefinite"/></path>
+<path d="M662,245 C720,305 730,325 780,348" fill="none" stroke="#b58bff" stroke-width="2.5" stroke-dasharray="6 8"><animate attributeName="stroke-dashoffset" values="28;0" dur="1.5s" repeatCount="indefinite"/></path>
+<circle r="5" fill="#ff9a9a" filter="url(#glow)"><animateMotion dur="3s" begin="0.0s" repeatCount="indefinite" path="M518,245 C460,305 460,325 410,348"/></circle>
+<circle r="5" fill="#d7bfff" filter="url(#glow)"><animateMotion dur="3s" begin="0.0s" repeatCount="indefinite" path="M662,245 C720,305 730,325 780,348"/></circle>
+<circle r="5" fill="#ff9a9a" filter="url(#glow)"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite" path="M518,245 C460,305 460,325 410,348"/></circle>
+<circle r="5" fill="#d7bfff" filter="url(#glow)"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite" path="M662,245 C720,305 730,325 780,348"/></circle>
+<g>
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="6s" begin="0.0s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+<ellipse cx="120" cy="244" rx="84" ry="32" fill="#5fe3c0" opacity="0.2" filter="url(#soft)"/>
+<polygon points="42,195 120,231 120,249 42,213" fill="#2a9c80"/>
+<polygon points="120,231 198,195 198,213 120,249" fill="#1f7560"/>
+<polygon points="120,159 198,195 120,231 42,195" fill="#5fe3c0"/>
+<polygon points="120,159 198,195 120,231 42,195" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.3"/>
+<polyline points="42,213 120,249 198,213" fill="none" stroke="#5fe3c0" stroke-width="2" filter="url(#glow)"/>
+<polygon points="120.0,160.8 135.6,168.0 120.0,175.2 104.4,168.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="0.00s" repeatCount="indefinite"/></polygon>
+<polygon points="100.5,169.8 116.1,177.0 100.5,184.2 84.9,177.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="0.90s" repeatCount="indefinite"/></polygon>
+<polygon points="81.0,178.8 96.6,186.0 81.0,193.2 65.4,186.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.80s" repeatCount="indefinite"/></polygon>
+<polygon points="61.5,187.8 77.1,195.0 61.5,202.2 45.9,195.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.70s" repeatCount="indefinite"/></polygon>
+<polygon points="139.5,169.8 155.1,177.0 139.5,184.2 123.9,177.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.10s" repeatCount="indefinite"/></polygon>
+<polygon points="120.0,178.8 135.6,186.0 120.0,193.2 104.4,186.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="0.00s" repeatCount="indefinite"/></polygon>
+<polygon points="100.5,187.8 116.1,195.0 100.5,202.2 84.9,195.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="0.90s" repeatCount="indefinite"/></polygon>
+<polygon points="81.0,196.8 96.6,204.0 81.0,211.2 65.4,204.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.80s" repeatCount="indefinite"/></polygon>
+<polygon points="159.0,178.8 174.6,186.0 159.0,193.2 143.4,186.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.20s" repeatCount="indefinite"/></polygon>
+<polygon points="139.5,187.8 155.1,195.0 139.5,202.2 123.9,195.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.10s" repeatCount="indefinite"/></polygon>
+<polygon points="120.0,196.8 135.6,204.0 120.0,211.2 104.4,204.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="0.00s" repeatCount="indefinite"/></polygon>
+<polygon points="100.5,205.8 116.1,213.0 100.5,220.2 84.9,213.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="0.90s" repeatCount="indefinite"/></polygon>
+<polygon points="178.5,187.8 194.1,195.0 178.5,202.2 162.9,195.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="0.30s" repeatCount="indefinite"/></polygon>
+<polygon points="159.0,196.8 174.6,204.0 159.0,211.2 143.4,204.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.20s" repeatCount="indefinite"/></polygon>
+<polygon points="139.5,205.8 155.1,213.0 139.5,220.2 123.9,213.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.10s" repeatCount="indefinite"/></polygon>
+<polygon points="120.0,214.8 135.6,222.0 120.0,229.2 104.4,222.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="0.00s" repeatCount="indefinite"/></polygon>
+</g>
+<text x="120" y="303" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="800" letter-spacing="3" fill="#5fe3c0">OLIST CSV</text>
+<text x="120" y="321" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="12" fill="#b6c6e6">Kaggle · 9 files</text>
+<g>
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="6s" begin="0.5s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+<ellipse cx="355" cy="244" rx="84" ry="32" fill="#ff9d4d" opacity="0.2" filter="url(#soft)"/>
+<polygon points="277,195 355,231 355,249 277,213" fill="#8a5226"/>
+<polygon points="355,231 433,195 433,213 355,249" fill="#6b3d1b"/>
+<polygon points="355,159 433,195 355,231 277,195" fill="#c9854a"/>
+<polygon points="355,159 433,195 355,231 277,195" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.3"/>
+<polyline points="277,213 355,249 433,213" fill="none" stroke="#ff9d4d" stroke-width="2" filter="url(#glow)"/>
+<polygon points="355.0,160.8 370.6,168.0 355.0,175.2 339.4,168.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="0.50s" repeatCount="indefinite"/></polygon>
+<polygon points="335.5,169.8 351.1,177.0 335.5,184.2 319.9,177.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.40s" repeatCount="indefinite"/></polygon>
+<polygon points="316.0,178.8 331.6,186.0 316.0,193.2 300.4,186.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.30s" repeatCount="indefinite"/></polygon>
+<polygon points="296.5,187.8 312.1,195.0 296.5,202.2 280.9,195.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="3.20s" repeatCount="indefinite"/></polygon>
+<polygon points="374.5,169.8 390.1,177.0 374.5,184.2 358.9,177.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.60s" repeatCount="indefinite"/></polygon>
+<polygon points="355.0,178.8 370.6,186.0 355.0,193.2 339.4,186.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="0.50s" repeatCount="indefinite"/></polygon>
+<polygon points="335.5,187.8 351.1,195.0 335.5,202.2 319.9,195.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.40s" repeatCount="indefinite"/></polygon>
+<polygon points="316.0,196.8 331.6,204.0 316.0,211.2 300.4,204.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.30s" repeatCount="indefinite"/></polygon>
+<polygon points="394.0,178.8 409.6,186.0 394.0,193.2 378.4,186.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.70s" repeatCount="indefinite"/></polygon>
+<polygon points="374.5,187.8 390.1,195.0 374.5,202.2 358.9,195.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.60s" repeatCount="indefinite"/></polygon>
+<polygon points="355.0,196.8 370.6,204.0 355.0,211.2 339.4,204.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="0.50s" repeatCount="indefinite"/></polygon>
+<polygon points="335.5,205.8 351.1,213.0 335.5,220.2 319.9,213.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.40s" repeatCount="indefinite"/></polygon>
+<polygon points="413.5,187.8 429.1,195.0 413.5,202.2 397.9,195.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="0.80s" repeatCount="indefinite"/></polygon>
+<polygon points="394.0,196.8 409.6,204.0 394.0,211.2 378.4,204.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.70s" repeatCount="indefinite"/></polygon>
+<polygon points="374.5,205.8 390.1,213.0 374.5,220.2 358.9,213.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.60s" repeatCount="indefinite"/></polygon>
+<polygon points="355.0,214.8 370.6,222.0 355.0,229.2 339.4,222.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="0.50s" repeatCount="indefinite"/></polygon>
+</g>
+<text x="355" y="303" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="800" letter-spacing="3" fill="#ff9d4d">BRONZE</text>
+<text x="355" y="321" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="12" fill="#b6c6e6">01-raw · CSV as received</text>
+<g>
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="6s" begin="1.0s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+<ellipse cx="590" cy="244" rx="84" ry="32" fill="#9fd4ff" opacity="0.2" filter="url(#soft)"/>
+<polygon points="512,195 590,231 590,249 512,213" fill="#8b97ab"/>
+<polygon points="590,231 668,195 668,213 590,249" fill="#667186"/>
+<polygon points="590,159 668,195 590,231 512,195" fill="#cfd8e6"/>
+<polygon points="590,159 668,195 590,231 512,195" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.3"/>
+<polyline points="512,213 590,249 668,213" fill="none" stroke="#9fd4ff" stroke-width="2" filter="url(#glow)"/>
+<polygon points="590.0,160.8 605.6,168.0 590.0,175.2 574.4,168.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.00s" repeatCount="indefinite"/></polygon>
+<polygon points="570.5,169.8 586.1,177.0 570.5,184.2 554.9,177.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.90s" repeatCount="indefinite"/></polygon>
+<polygon points="551.0,178.8 566.6,186.0 551.0,193.2 535.4,186.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.80s" repeatCount="indefinite"/></polygon>
+<polygon points="531.5,187.8 547.1,195.0 531.5,202.2 515.9,195.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="3.70s" repeatCount="indefinite"/></polygon>
+<polygon points="609.5,169.8 625.1,177.0 609.5,184.2 593.9,177.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="3.10s" repeatCount="indefinite"/></polygon>
+<polygon points="590.0,178.8 605.6,186.0 590.0,193.2 574.4,186.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.00s" repeatCount="indefinite"/></polygon>
+<polygon points="570.5,187.8 586.1,195.0 570.5,202.2 554.9,195.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.90s" repeatCount="indefinite"/></polygon>
+<polygon points="551.0,196.8 566.6,204.0 551.0,211.2 535.4,204.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.80s" repeatCount="indefinite"/></polygon>
+<polygon points="629.0,178.8 644.6,186.0 629.0,193.2 613.4,186.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.20s" repeatCount="indefinite"/></polygon>
+<polygon points="609.5,187.8 625.1,195.0 609.5,202.2 593.9,195.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="3.10s" repeatCount="indefinite"/></polygon>
+<polygon points="590.0,196.8 605.6,204.0 590.0,211.2 574.4,204.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.00s" repeatCount="indefinite"/></polygon>
+<polygon points="570.5,205.8 586.1,213.0 570.5,220.2 554.9,213.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.90s" repeatCount="indefinite"/></polygon>
+<polygon points="648.5,187.8 664.1,195.0 648.5,202.2 632.9,195.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.30s" repeatCount="indefinite"/></polygon>
+<polygon points="629.0,196.8 644.6,204.0 629.0,211.2 613.4,204.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.20s" repeatCount="indefinite"/></polygon>
+<polygon points="609.5,205.8 625.1,213.0 609.5,220.2 593.9,213.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="3.10s" repeatCount="indefinite"/></polygon>
+<polygon points="590.0,214.8 605.6,222.0 590.0,229.2 574.4,222.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.00s" repeatCount="indefinite"/></polygon>
+</g>
+<text x="590" y="303" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="800" letter-spacing="3" fill="#9fd4ff">SILVER</text>
+<text x="590" y="321" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="12" fill="#b6c6e6">02-processed · Parquet</text>
+<g>
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="6s" begin="1.5s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>
+<ellipse cx="855" cy="244" rx="84" ry="32" fill="#ffcf4a" opacity="0.2" filter="url(#soft)"/>
+<polygon points="777,195 855,231 855,249 777,213" fill="#c4902a"/>
+<polygon points="855,231 933,195 933,213 855,249" fill="#98691a"/>
+<polygon points="855,159 933,195 855,231 777,195" fill="#ffd15a"/>
+<polygon points="855,159 933,195 855,231 777,195" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.3"/>
+<polyline points="777,213 855,249 933,213" fill="none" stroke="#ffcf4a" stroke-width="2" filter="url(#glow)"/>
+<polygon points="855.0,160.8 870.6,168.0 855.0,175.2 839.4,168.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.50s" repeatCount="indefinite"/></polygon>
+<polygon points="835.5,169.8 851.1,177.0 835.5,184.2 819.9,177.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.40s" repeatCount="indefinite"/></polygon>
+<polygon points="816.0,178.8 831.6,186.0 816.0,193.2 800.4,186.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="3.30s" repeatCount="indefinite"/></polygon>
+<polygon points="796.5,187.8 812.1,195.0 796.5,202.2 780.9,195.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="4.20s" repeatCount="indefinite"/></polygon>
+<polygon points="874.5,169.8 890.1,177.0 874.5,184.2 858.9,177.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="3.60s" repeatCount="indefinite"/></polygon>
+<polygon points="855.0,178.8 870.6,186.0 855.0,193.2 839.4,186.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.50s" repeatCount="indefinite"/></polygon>
+<polygon points="835.5,187.8 851.1,195.0 835.5,202.2 819.9,195.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.40s" repeatCount="indefinite"/></polygon>
+<polygon points="816.0,196.8 831.6,204.0 816.0,211.2 800.4,204.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="3.30s" repeatCount="indefinite"/></polygon>
+<polygon points="894.0,178.8 909.6,186.0 894.0,193.2 878.4,186.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.70s" repeatCount="indefinite"/></polygon>
+<polygon points="874.5,187.8 890.1,195.0 874.5,202.2 858.9,195.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="3.60s" repeatCount="indefinite"/></polygon>
+<polygon points="855.0,196.8 870.6,204.0 855.0,211.2 839.4,204.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.50s" repeatCount="indefinite"/></polygon>
+<polygon points="835.5,205.8 851.1,213.0 835.5,220.2 819.9,213.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.40s" repeatCount="indefinite"/></polygon>
+<polygon points="913.5,187.8 929.1,195.0 913.5,202.2 897.9,195.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.80s" repeatCount="indefinite"/></polygon>
+<polygon points="894.0,196.8 909.6,204.0 894.0,211.2 878.4,204.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="2.70s" repeatCount="indefinite"/></polygon>
+<polygon points="874.5,205.8 890.1,213.0 874.5,220.2 858.9,213.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="3.60s" repeatCount="indefinite"/></polygon>
+<polygon points="855.0,214.8 870.6,222.0 855.0,229.2 839.4,222.0" fill="#fff" opacity=".16"><animate attributeName="opacity" values=".1;.5;.1" dur="3s" begin="1.50s" repeatCount="indefinite"/></polygon>
+</g>
+<text x="855" y="303" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="800" letter-spacing="3" fill="#ffcf4a">GOLD</text>
+<text x="855" y="321" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="12" fill="#b6c6e6">dimensional model · in progress</text>
+<polygon points="855,155 943,195 855,235 767,195" fill="none" stroke="#ffcf4a" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" values="24;0" dur="1.5s" repeatCount="indefinite"/></polygon>
+<ellipse cx="470" cy="68" rx="70" ry="22" fill="#4d86ff" opacity=".4" filter="url(#soft)"/>
+<circle cx="470" cy="68" r="26" fill="#1c3f9a" stroke="#8fc0ff" stroke-width="2"/>
+<circle cx="462" cy="59" r="9" fill="#fff" opacity=".35"/>
+<ellipse cx="470" cy="68" rx="52" ry="14" fill="none" stroke="#8fc0ff" stroke-opacity=".7"/>
+<circle r="4.5" fill="#ffd15a" filter="url(#glow)"><animateMotion dur="3s" repeatCount="indefinite" path="M418,68 a52,14 0 1,0 104,0 a52,14 0 1,0 -104,0"/></circle>
+<text x="554" y="62" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="800" letter-spacing="2" fill="#8fc0ff">AZURE SYNAPSE · PYSPARK</text>
+<text x="554" y="82" font-family="Consolas,Menlo,monospace" font-size="12" fill="#b6c6e6">Spark pool sparkretail · Small · auto-pause 5 min</text>
+<path d="M445,90 C390,148 415,155 395,170" fill="none" stroke="#8fc0ff" stroke-width="1.5" stroke-dasharray="4 6" opacity=".7"/>
+<path d="M495,90 C530,148 550,155 570,170" fill="none" stroke="#8fc0ff" stroke-width="1.5" stroke-dasharray="4 6" opacity=".7"/>
+<text x="40" y="52" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="4" fill="#7fb5ff">DATA FLOW</text>
+<text x="40" y="72" font-family="Consolas,Menlo,monospace" font-size="12" fill="#8fa6d4">ADLS Gen2 · stretaildatalake01 · retail-data</text>
+<rect x="-600" y="0" width="120" height="500" fill="#fff" opacity=".05" transform="skewX(-20)"><animate attributeName="x" values="-600;1300" dur="6s" repeatCount="indefinite"/></rect>
+<rect x="1" y="1" width="1010" height="498" rx="14" fill="none" stroke="#2c4f9e" stroke-opacity=".6" stroke-width="2"/>
+</svg>
