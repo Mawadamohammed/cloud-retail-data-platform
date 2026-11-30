@@ -45,3 +45,30 @@ Result: 99,441 rows and 8 columns profiled. All referential integrity checks ret
 |------|---------------|
 | `03_orders_session.png` | Spark session started and the notebook parameters |
 | `03_orders_quality_report.png` | Data Quality Report: all checks PASS (schema, nulls, unique key, foreign key, rejected % under threshold) |
+
+## 02 and 03 - All Active Entities (summary)
+
+Run scope: all 7 active entities, batch date `2026-01-01`, Spark pool `sparkretail` on Azure Synapse. The detailed screenshots above and below cover `orders`; this table summarizes the full run.
+
+Reconciliation rule (contract section 11): input rows = valid rows + rejected rows. No row is dropped silently.
+
+| Entity | Input rows | Valid rows (Silver) | Rejected rows (Quarantine) | Data quality verdict |
+|--------|-----------:|--------------------:|---------------------------:|----------------------|
+| orders | 99,441 | 99,441 | 0 | PASS |
+| order_items | 112,650 | 112,650 | 0 | PASS |
+| order_payments | 103,886 | 103,886 | 0 | PASS with 1 WARN |
+| customers | 99,441 | 99,441 | 0 | PASS |
+| products | 32,951 | 32,951 | 0 | PASS |
+| sellers | 3,095 | 3,095 | 0 | PASS |
+| product_category_translation | 71 | 71 | 0 | PASS |
+| **Total** | **451,535** | **451,535** | **0** | **All PASS, 1 WARN** |
+
+Input counts match the ingestion validation log `pipelines/ingestion/ingestion_log_20261129T130437Z.json` (expected rows = actual rows for every file).
+
+### Warning
+
+- `order_payments`: 9 rows have `payment_value = 0`. This is a WARN, not a FAIL: the contract allows zero as a non-negative value, so the rows are kept in Silver and reported for review.
+
+### Pending entities
+
+`geolocation` (1,000,163 rows) and `order_reviews` (99,224 rows) passed ingestion validation but are not processed into Silver. They are pending team agreement and gated behind `ALLOW_PENDING`.
