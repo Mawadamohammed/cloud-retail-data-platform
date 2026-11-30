@@ -100,8 +100,7 @@ Prerequisites (Azure portal, resource group `rg-retail-data-platform`):
 
 - `pipelines/ingestion/validate_ingestion.py` checks per-file row counts of the 9 CSVs against `data/README.md` and writes a JSON log per run.
 - No secrets in this repository. Cloud access runs through the Synapse managed identity. Details: `docs/security.md`.
-- Budget alert `retail-budget` (20 USD/month) notifies but does not cap spend. The Spark pool auto-pauses after 5 idle minutes.
-
+- Budget `retail-budget` (20 USD/month, resource group scope, email alerts at 50, 80 and 100 percent) notifies but does not cap spend. The Spark pool auto-pauses after 5 idle minutes.
 Repository layout:
 
 ```
