@@ -23,7 +23,7 @@ This document describes how the raw Olist data reaches the Bronze layer and how 
 - Container: `retail-data`
 - Folders: `01-raw/<group>/` (sales, products, customers, stores, pending). Full mapping in `docs/data/data_contract.md`, section 6.
 - Path pattern: `abfss://retail-data@stretaildatalake01.dfs.core.windows.net/01-raw/<group>/<file>.csv`
-- Next layers: `02-processed/` (Silver), `03-curated/` (Gold), `04-quarantine/`, `05-audit/`
+- Next layers: `02-processed/` (Silver), `03-curated/` (Gold, planned), `04-quarantine/`, `05-audit/`
 
 Synapse reaches the storage through its Managed Identity. The validation script runs from a local machine and uses a SAS token or an Azure login. **No token is ever committed to GitHub or written in any file in this repository.**
 
@@ -45,11 +45,13 @@ Expected counts come from the profiling of the original Kaggle files (`docs/data
 
 ## 5. How ingestion was done
 
-The 9 files were downloaded from Kaggle and uploaded to `01-raw/<group>/` by Member 4, without modification. Member 2 verifies the upload with the validation script (section 6) and records the result in the ingestion log.
+The 9 files were downloaded from Kaggle and uploaded to `01-raw/<group>/` by Member 4, without modification. Member 2 verifies the upload with the validation script and the Synapse notebook (section 6) and records the result.
 
-## 6. Validation script
+## 6. Validation
 
-**File:** `pipelines/ingestion/validate_ingestion.py`
+There are two validators: a local script and a Synapse notebook.
+
+**Script:** `pipelines/ingestion/validate_ingestion.py`
 
 For each of the 9 files the script reads the file, counts the rows, compares the count with the expected value, and writes a JSON log.
 
@@ -63,7 +65,7 @@ For each of the 9 files the script reads the file, counts the rows, compares the
     $env:AZURE_SAS = "<token, shared privately>"     # or sign in with: az login
     python pipelines\ingestion\validate_ingestion.py --mode cloud --batch-date <YYYY-MM-DD>
 
-The script exits with code 1 if any file is not `SUCCESS`.
+The current batch is `2026-01-01`. The script exits with code 1 if any file is not `SUCCESS`.
 
 **Statuses**
 
@@ -73,9 +75,13 @@ The script exits with code 1 if any file is not `SUCCESS`.
 | MISMATCH | Row count differs from the expected count |
 | FAILED | The file could not be read (missing file, permissions, connection) |
 
+**Notebook:** `notebooks/00_validate_ingestion.ipynb`
+
+The notebook runs on the Synapse Spark pool and checks the 9 files in `01-raw`: each file is present, is not empty, has the expected row count, and has the columns listed in `docs/data/source_schema.md`. It writes a PASS/FAIL table to `05-audit/data_quality/ingestion_validation/batch_date=<batch>` and stops with an error if any check fails.
+
 ## 7. Ingestion log
 
-Each run writes `pipelines/ingestion/ingestion_log_<run_id>.json`, with one record per file:
+Each run of the script writes `pipelines/ingestion/ingestion_log_<run_id>.json`, with one record per file:
 
 | Field | Description |
 |---|---|
@@ -96,28 +102,25 @@ Each run writes `pipelines/ingestion/ingestion_log_<run_id>.json`, with one reco
 | Run | Mode | Files | Result |
 |---|---|---|---|
 | 20261123T151436Z | local (old script version) | 9 | 9 SUCCESS |
-| 20261129T143000Z | local (new script) | 9 | 9 SUCCESS |
-| [run id] | cloud (`01-raw/`) | 9 | [ ] |
+| 20261129T130437Z | local (new script) | 9 | 9 SUCCESS |
+| notebook 00, 2026-11-29 18:13 UTC | cloud (`01-raw/`, Synapse) | 9 | 9 of 9 PASS |
 
-The local run confirms that the original files match the profiling numbers. The cloud run confirms that the files in Bronze match the original files. Evidence: the log files in `pipelines/ingestion/`.
+The local runs confirm that the original files match the profiling numbers. The notebook run confirms that the files in Bronze match the original files: all 9 are present and not empty, all row counts equal the expected values, and all headers match `source_schema.md`. Evidence: the log files in `pipelines/ingestion/` and the screenshots `00_validation_summary.png`, `00_validation_checks.png` and `00_validation_session.png` in `docs/run_results/`.
 
 ## 9. Deviations from the original plan
 
 | Plan | Actual | Reason / status |
 |---|---|---|
-| Ingestion Pipeline: Synapse Copy Data activity | Python validation script | The Synapse Spark quota is zero, per Member 3's update. A Copy Data pipeline does not use a Spark pool, so building it is still possible. Open: access to the workspace and agreement with Member 3 and Member 1. |
+| Ingestion Pipeline: Synapse Copy Data activity | Validation script and Synapse notebook | Synapse and the Spark pool are available, but no Copy Data pipeline was built. Orchestrating all stages in one Synapse pipeline is Phase 7 and is still open. |
 | Upload by Member 2 | Upload by Member 4 | Agreed in the team. Member 2 verifies the upload. |
-| Ingestion metadata in `05-audit/ingestion/` | Log files in `pipelines/ingestion/` | The log is not yet written to the storage account. Planned once the audit folder permissions are agreed. |
+| Ingestion metadata in `05-audit/ingestion/` | Notebook results in `05-audit/data_quality/ingestion_validation/`, script logs in `pipelines/ingestion/` | The folder name differs from the plan. |
 
 ## 10. Known limitations
 
-- The script verifies row counts only. It does not compare file contents or checksums.
-- Re-running the script is safe: it only reads data and writes a new log file, and never modifies Bronze.
+- The script verifies row counts only. The notebook also checks presence, size and headers. Neither compares file contents or checksums.
+- Re-running the script or the notebook is safe: they only read data and never modify Bronze.
 - `order_reviews` contains multi-line comments. The script reads it with pandas, which handles them correctly. When reading it in Spark, use `multiLine=True`.
 
 ## 11. Open items
 
-- [ ] Run the script in `cloud` mode after the upload and add the result to section 8.
-- [ ] Agree the `batch_date` value with Member 4.
-- [ ] Decide whether a Copy Data pipeline is built (JSON in `pipelines/ingestion/`, same logging fields) or the script stays as the ingestion check.
-- [ ] Write the log to `05-audit/ingestion/` once permissions are agreed.
+- [ ] Decide whether the Synapse pipeline that will run all stages (Phase 7) includes an ingestion step, or ingestion stays a manual upload followed by validation.
