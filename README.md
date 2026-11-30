@@ -107,6 +107,7 @@ Documentation:
 - [Data lineage](docs/lineage.md): Bronze to Silver to Gold flow, notebooks, paths and keys, with diagrams.
 - [Business insights](docs/insights.md): five queries over the Gold tables, with results.
 - [Cost report](docs/cost_report.md): Azure spend, cost drivers and controls.
+- [Pipeline monitoring](docs/monitoring.md): how to check the health of a batch with the health check notebook.
 - [Architecture decision records](docs/adr/README.md): the main design decisions and their reasons.
 - [Security overview](docs/security.md), [dimensional model](docs/dimensional_model_documentation.md) and [run results](docs/run_results/README.md).
 
@@ -115,7 +116,7 @@ Repository layout:
 ```
 data/sample/                        first 100 rows of each source CSV
 docs/                               data contract, dictionary, security, run evidence, lineage, insights, cost report, ADRs
-notebooks/                          Synapse notebooks 00 to 06
+notebooks/                          Synapse notebooks 00 to 07
 pipelines/ingestion/                ingestion validation script and JSON run logs
 sql/                                reserved
 ```
