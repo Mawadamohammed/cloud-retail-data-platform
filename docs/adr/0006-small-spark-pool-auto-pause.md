@@ -12,7 +12,7 @@ The project runs on an Azure for Students subscription with limited credit. The 
 - One Synapse Spark pool, `sparkretail`, node size Small, auto-pause after 5 idle minutes.
 - Notebooks run one entity per run, so each session is short.
 - A first Gold build writes to an isolated path (`06-tmp/gold_smoke_test`) and is reconciled before the production write to `03-curated`.
-- A monthly budget alert, `retail-budget` (20 USD), notifies the owner. It does not stop resources.
+- A monthly budget, `retail-budget`, on resource group `rg-retail-data-platform` (20 USD) emails the owner at 50, 80 and 100 percent of actual cost. It was created on 2026-11-30, after the first Spark sessions had run. It has no action group and does not stop resources.
 - After each session the notebook session is stopped, and Cost analysis is checked.
 
 ## Consequences
