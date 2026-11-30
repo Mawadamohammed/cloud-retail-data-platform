@@ -108,6 +108,7 @@ Documentation:
 - [Business insights](docs/insights.md): five queries over the Gold tables, with results.
 - [Cost report](docs/cost_report.md): Azure spend, cost drivers and controls.
 - [Pipeline monitoring](docs/monitoring.md): how to check the health of a batch with the health check notebook.
+- [Incremental loading](docs/incremental_loading.md): how batches are handled today and a design for incremental loads (not implemented).
 - [Architecture decision records](docs/adr/README.md): the main design decisions and their reasons.
 - [Security overview](docs/security.md), [dimensional model](docs/dimensional_model_documentation.md) and [run results](docs/run_results/README.md).
 
