@@ -50,6 +50,24 @@ Silver conventions (`docs/data/silver_data_contract_en.md`, v1.5):
 
 Latest full run (2026-11-29, batch `2026-01-01`): all 7 active entities processed end to end, rejected = 0 everywhere, all data-quality checks PASS, one WARN (9 zero-value payments in `order_payments`). Run evidence with screenshots: `docs/run_results/README.md`.
 
+## Design choices
+
+Each choice below is tied to a guarantee in the Silver data contract (`docs/data/silver_data_contract_en.md`, section 11) or to an implementation detail in the notebooks.
+
+| Decision | Why | Alternative considered |
+|----------|-----|------------------------|
+| **Grain is the order item** | An order has several items, so one row per item is the most detailed grain the data supports and keeps products and sellers per row. Silver `orders` stays at order level; the 775 orders with no items are kept there and excluded later in Gold. | One row per order would lose product and seller detail. |
+| **Rejected rows go to quarantine, not deletion** | Every Bronze row must end in exactly one place, Silver or Quarantine (`Input = Valid + Rejected`). Each rejected row keeps its original values and a `rejection_reason` code, so a data owner can investigate and fix the source. | Dropping bad rows would hide data problems and break reconciliation. |
+| **Duplicates are rejected after invalid rows are removed** | Deduplication runs on valid rows only, ordered by `_row_id`, so a bad row can never push out a good one. The first occurrence is kept; later ones are quarantined as `DUPLICATE_BUSINESS_KEY`. | Silent `dropDuplicates` would remove rows with no trace. |
+| **Idempotent writes with a `batch_date` partition** | Re-running a batch overwrites only that partition (`partitionOverwriteMode = dynamic`), so repeated runs never duplicate data. Consumers filter on one `batch_date`, so batches are never mixed. The partition column has no leading underscore because Spark hides such directories. | Append-only writes would duplicate rows on every re-run. |
+| **Pending entities behind `ALLOW_PENDING`** | `geolocation` and `order_reviews` are not agreed by the team yet. The notebooks stop with an error if either is selected while the flag is `False`, so nothing undecided reaches Silver by accident. | Processing everything by default would lock in unreviewed rules. |
+| **Contract-driven rules in one place** | Names, types, required columns, defaults and renames are defined once per entity in the notebook rules and in the contract, so a rule change is a single, reviewable edit. | Rules scattered across code are hard to audit. |
+| **Quality gates stop the run on FAIL** | `FAIL` means a contract rule is broken and the run stops at the end of notebook 03. `WARN` (for example, 9 zero-value payments) is reported without rejecting rows, so judgement calls stay visible to the team. | Logging only would let failures pass unnoticed. |
+| **Managed Identity, no keys or SAS tokens** | The Synapse workspace identity holds Storage Blob Data Contributor on the lake, so no secret exists in notebooks or in this repository (guarantee G9). | Account keys or SAS tokens would have to be stored and rotated. |
+| **Bronze is read-only** | No notebook writes to `01-raw`, so the raw files stay the source of truth and any batch can be re-run (guarantee G1). | Cleaning in place would destroy the original data. |
+| **Separate audit zone** | Ingestion validation, profiling, reconciliation and quality results are written to `05-audit` per entity and batch, which gives a record of every run. | Console output alone is lost when the session ends. |
+
+
 ## How to run
 
 Prerequisites (all in the Azure portal, resource group `rg-retail-data-platform`):
