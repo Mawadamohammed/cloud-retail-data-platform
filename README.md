@@ -37,7 +37,7 @@ Olist Brazilian E-Commerce Public Dataset (Kaggle): 9 CSV files, about 100k orde
 Run in order on the Synapse Spark pool. Each notebook starts with a Parameters cell: set `BATCH_DATE` (current batch `2026-01-01`) and `ABFSS_ACCOUNT` there, nowhere else.
 
 - `01_data_profiling.ipynb` (merged v1.0): Part 1 profiles every active entity in `01-raw` against the Silver data contract (row counts, nulls, distinct keys) and writes results to `05-audit`. Part 2 preserves the original local pandas profiling that produced `docs/data/data_profiling_report.md`.
-- `02_bronze_to_silver.ipynb` (v1.7): Bronze to Silver. Applies the contract renames (`product_name_lenght` to `product_name_length`, `product_description_lenght` to `product_description_length`), typing, deduplication and rule-based rejection with reason codes. Clean records go to `02-processed/<group>/<entity>/batch_date=<batch>`, rejects to `04-quarantine` with a `reject_reason` column.
+- `02_bronze_to_silver.ipynb` (v1.7): Bronze to Silver. Applies the contract renames (`product_name_lenght` to `product_name_length`, `product_description_lenght` to `product_description_length`), typing, deduplication and rule-based rejection with reason codes. Clean records go to `02-processed/<group>/<entity>/batch_date=<batch>`, rejects to `04-quarantine` with a `rejection_reason` column.
 - `03_data_quality.ipynb` (v1.7): runs the data-quality checks defined in the contract (uniqueness, referential integrity with documented sentinel exclusions, value ranges, reconciliation against the profiling baseline) and writes PASS/FAIL/WARN results to `05-audit/data_quality`. The notebook stops on any FAIL.
 
 Silver conventions (`docs/data/silver_data_contract_en.md`, v1.5):
@@ -49,6 +49,50 @@ Silver conventions (`docs/data/silver_data_contract_en.md`, v1.5):
 - `geolocation` and `order_reviews` are pending team agreement, gated behind `ALLOW_PENDING`, and are not processed until decided.
 
 Latest full run (2026-11-29, batch `2026-01-01`): all 7 active entities processed end to end, rejected = 0 everywhere, all data-quality checks PASS, one WARN (9 zero-value payments in `order_payments`). Run evidence with screenshots: `docs/run_results/README.md`.
+
+## How to run
+
+Prerequisites (all in the Azure portal, resource group `rg-retail-data-platform`):
+
+1. Storage account `stretaildatalake01` (ADLS Gen2, hierarchical namespace on) with container `retail-data`.
+2. Synapse workspace `synapse-retail-mwd` and Spark pool `sparkretail` (Small, auto-pause after 5 minutes).
+3. Role assignment: the workspace managed identity of `synapse-retail-mwd` holds Storage Blob Data Contributor on the storage account. The notebooks use no keys or SAS tokens.
+4. The 9 Olist CSV files uploaded to `01-raw/<group>/`: `sales/` (orders, order_items, order_payments), `products/` (products, product_category_translation), `customers/`, `stores/` (sellers) and `pending/` (geolocation, order_reviews). Source: Kaggle, Olist Brazilian E-Commerce.
+5. The notebooks from `notebooks/` imported into Synapse Studio and attached to `sparkretail`.
+
+Parameters cell (first code cell of every notebook, the only place to edit):
+
+| Parameter | Meaning | Current value |
+|-----------|---------|---------------|
+| `ENTITY` | Entity to process (notebooks 01, 02, 03). One entity per run. | `orders`, `order_items`, `order_payments`, `customers`, `products`, `sellers`, `product_category_translation` |
+| `BATCH_DATE` | Batch identifier, used for the `batch_date=` partitions (all notebooks) | `2026-01-01` |
+| `TS_FMT` | Timestamp format of the source files (notebooks 01, 02, 03) | `yyyy-MM-dd HH:mm:ss` |
+| `ALLOW_PENDING` | Must stay `False` unless the team agrees on `geolocation` and `order_reviews`; the notebooks stop with an error if a pending entity is selected while it is `False` | `False` |
+| `ABFSS_ACCOUNT`, `ABFSS_CONTAINER` | Storage account and container (all notebooks) | `stretaildatalake01`, `retail-data` |
+
+Run order. Notebooks 01 to 03 run once per entity: set `ENTITY`, run 01, then 02, then 03, and repeat for the next entity. Run 03 only after 02 has finished for the same entity.
+
+| Step | Notebook | Reads | Writes |
+|------|----------|-------|--------|
+| 0 | `00_validate_ingestion.ipynb` | all 9 CSV files in `01-raw` | PASS/FAIL table, `05-audit/data_quality/ingestion_validation/batch_date=<batch>` |
+| 1 | `01_data_profiling.ipynb` | `01-raw` | `05-audit/data_quality/profiling/entity=<entity>/batch_date=<batch>` |
+| 2 | `02_bronze_to_silver.ipynb` | `01-raw` | Silver: `02-processed/<group>/<entity>/batch_date=<batch>` (Parquet); rejects: `04-quarantine/<group>/<entity>/batch_date=<batch>`; reconciliation: `05-audit/data_quality/reconciliation/entity=<entity>/batch_date=<batch>` |
+| 3 | `03_data_quality.ipynb` | Silver, quarantine, reconciliation | `05-audit/data_quality/results/entity=<entity>/batch_date=<batch>` |
+
+Notebook 01 Part 2 is the original local pandas profiling. It fails on Synapse at its local-path cell by design, after Part 1 has finished; run it locally only to regenerate the profiling reports.
+
+Expected outputs per entity:
+
+- Notebook 02 prints a reconciliation with `input = valid + rejected`. For the current batch, `rejected` is 0 for all 7 active entities (see `docs/run_results/README.md`).
+- Notebook 03 prints one line per check, PASS, WARN or FAIL. A FAIL breaks a contract rule and the notebook stops at the end; a WARN is an observation that does not reject rows (for example, the 9 zero-value payments).
+
+How to read the zones:
+
+- `04-quarantine`: rejected rows, with a `rejection_reason` column. Several reasons for one row are joined with `;` (for example, `DUPLICATE_BUSINESS_KEY` for repeated business keys). An entity with no rejected rows has no Parquet files here, which is normal.
+- `05-audit`: one Parquet folder per notebook output under `data_quality/` (`ingestion_validation`, `profiling`, `reconciliation`, `results`), partitioned by `batch_date`. These are the run evidence.
+- `02-processed`: read it with a filter on one `batch_date` so batches are never mixed.
+
+Cost: Spark bills per vCore-hour while the pool is running. After a session, stop the notebook session in Synapse Studio (the pool also auto-pauses after 5 idle minutes) and check Cost Management > Cost analysis. The budget alert only notifies.
 
 ## Ingestion validation
 
