@@ -16,7 +16,7 @@ Batch: `batch_date = 2026-01-01`. Active entities: `orders`, `order_items`, `ord
 
 Statuses used by the checks: PASS, WARN (reported, does not stop the run) and FAIL (breaks a contract rule and stops the run: notebooks 00 and 03 end with an assert on any FAIL).
 
-Rejection threshold: at most 5 percent of input rows rejected per entity (`THRESHOLD_PCT = 5.0` in notebook 03).The Silver data contract records this threshold as kept at 5 percent (decision 4 in section 15).
+Rejection threshold: at most 5 percent of input rows rejected per entity (`THRESHOLD_PCT = 5.0` in notebook 03). The Silver data contract records this threshold as kept at 5 percent (decision 4 in section 15).
 
 ## 2. Health check notebook
 
