@@ -69,4 +69,4 @@ Source: Olist Brazilian E-Commerce dataset (Kaggle). Store dimension = Sellers (
 | product_category_name_english | Category (English) | |
 
 ## order_reviews, geolocation
-Not used in the Star Schema (pending agreement with Member 1). Loaded to Bronze as is.
+Out of scope and not used in the Star Schema. Loaded to Bronze as is.
