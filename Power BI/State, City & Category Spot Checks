@@ -1,6 +1,0 @@
-SELECT TOP 4
-    customer_state,
-    ROUND(SUM(revenue_amount) / 1000000.0, 1) AS revenue_millions
-FROM gold.vw_sales_by_state
-GROUP BY customer_state
-ORDER BY revenue_millions DESC;
