@@ -11,6 +11,8 @@
 
 **[Overview](#overview) · [Architecture](#architecture) · [Layers](#layers) · [Dataset](#dataset) · [Star schema](#star-schema) · [Design choices](#design-choices) · [Run evidence](#run-evidence) · [How to run](#how-to-run)**
 
+**Start here: [Run evidence](#run-evidence) · [Power BI dashboard](powerbi/README.md) · [Business insights](docs/insights.md) · [Data contract](docs/data/data_contract.md) · [Cost report](docs/cost_report.md) · [Design decisions](docs/adr/README.md)**
+
 <img src="assets/stats_3d.svg" alt="Project stats" width="100%"/>
 
 </div>
@@ -72,6 +74,19 @@ Olist Brazilian E-Commerce Public Dataset (Kaggle): 9 CSV files, about 100k orde
 
 <a id="run-evidence"></a>
 <img src="assets/h_evidence.svg" alt="Run evidence" width="100%"/>
+
+Results at a glance (all values come from the documents in the right column):
+
+| Result | Value | Source |
+|---|---|---|
+| Source files, active entities | 9 CSV files, 7 active entities | `data/README.md`, `docs/run_results/README.md` |
+| Rejected rows, latest Silver run (2026-11-29) | 0 | `docs/run_results/README.md` |
+| Data-quality checks, latest run | all PASS, 1 WARN (in `order_payments`) | `docs/run_results/README.md` |
+| Gold `fact_sales` rows | 112,108 | `docs/dimensional_model_documentation.md` |
+| Revenue and freight in Gold | R$ 13,496,408.43 and R$ 2,241,259.09 | `docs/insights.md`, `powerbi/tests/test_sql_results.md` |
+| Distinct orders, average order value | 98,205 orders, R$ 137.43 | `powerbi/tests/test_sql_results.md` |
+| Power BI dashboard vs Gold (2026-12-03) | 5 of 5 SQL checks match | `powerbi/tests/test_sql_results.md` |
+| Azure spend, resource group (2026-12-01 reading) | 10.98 USD, budget 20 USD | `docs/cost_report.md` |
 
 Latest full run (2026-11-29, batch `2026-01-01`): all 7 active entities processed end to end, rejected = 0 everywhere, all data-quality checks PASS, one WARN (9 zero-value payments in `order_payments`). Screenshots below are from `docs/run_results/` (00 covers the 9 source files; 01 to 03 show the `orders` entity).
 
