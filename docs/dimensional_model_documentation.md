@@ -5,7 +5,9 @@
 
 ---
 
-## 1. Design decisions (need team sign-off)
+## 1. Design decisions (closed as implemented, 2026-12-03)
+
+These decisions describe what `notebooks/04_silver_to_gold.ipynb` does today.
 
 | # | Decision | Reason |
 |---|----------|--------|
@@ -13,7 +15,7 @@
 | 2 | **Net Sales = item price** | Olist has no discount field. Freight is kept as a separate measure. If the team defines Net Sales differently (e.g. price + freight), only the `net_sales` expression in the build notebook changes. |
 | 3 | **Canceled orders are excluded from the fact** | They carry no completed revenue. Team can relax this filter if they want a full order funnel. |
 | 4 | **Grain = one row per order item** | The most detailed grain Olist supports; quantity is always 1 per row. |
-| 5 | **Orphan foreign keys map to an Unknown member, never rejected** | Team decision, 2026-11-29. Keeps total sales unchanged. Current data has 0 orphans (Data Quality FK orphans = 0); this protects against future data changes. |
+| 5 | **Orphan foreign keys map to an Unknown member, never rejected** | Implemented in `notebooks/04_silver_to_gold.ipynb`. Keeps total sales unchanged. Current data has 0 orphans (Data Quality FK orphans = 0); this protects against future data changes. |
 | 6 | **SCD Type 1 (overwrite) for all dimensions** | Olist is a static historical extract; no change tracking is required. The model can be upgraded to Type 2 later without changing the fact. |
 
 ## 2. Star schema overview
@@ -109,7 +111,7 @@ Implemented in `gold_reconciliation_tests.ipynb` (fails loudly on any violation)
 - Gold output: Parquet in `03-curated/` (the first run used the isolated smoke-test path `06-tmp/gold_smoke_test/`; the production run wrote to `03-curated/`):
   `fact_sales/`, `dim_product/`, `dim_customer/`, `dim_store/`, `dim_date/`
 - Consumption: Synapse serverless SQL external tables / views over `03-curated/`, then Power BI Import mode (Member 6).
-- The 775 orders without items never enter Fact_Sales: the grain starts from `order_items`, so the inner join drops them (Silver contract open decision #8, satisfied by construction).
+- The 775 orders without items never enter Fact_Sales: the grain starts from `order_items`, so the inner join drops them (Silver contract decision 8 in section 15, satisfied by construction).
 
 ## 7. Run status
 
