@@ -41,7 +41,7 @@ Silver conventions (`docs/data/silver_data_contract_en.md`):
 - IDs are never case-changed. Silver tables are partitioned by `batch_date`.
 - 775 orders without items are kept in Silver `orders` (Gold excludes them).
 - A missing product category becomes `unknown` (610 products at source).
-- `geolocation` and `order_reviews` are pending team agreement and are not processed (`ALLOW_PENDING` stays `False`).
+- `geolocation` and `order_reviews` are out of scope and are not processed (`ALLOW_PENDING` stays `False`).
 
 <a id="dataset"></a>
 <img src="assets/h_dataset.svg" alt="Dataset" width="100%"/>
@@ -92,7 +92,7 @@ Prerequisites (Azure portal, resource group `rg-retail-data-platform`):
 |---|---|---|
 | `ENTITY` | Entity to process, one per run | `orders`, `order_items`, `order_payments`, `customers`, `products`, `sellers`, `product_category_translation` |
 | `BATCH_DATE` | Batch identifier for `batch_date=` partitions | `2026-01-01` |
-| `ALLOW_PENDING` | Keep `False` until the team agrees on `geolocation` and `order_reviews` | `False` |
+| `ALLOW_PENDING` | Keep `False`: `geolocation` and `order_reviews` are out of scope | `False` |
 | `ABFSS_ACCOUNT`, `ABFSS_CONTAINER` | Storage account and container | `stretaildatalake01`, `retail-data` |
 
 <a id="security"></a>
