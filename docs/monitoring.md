@@ -2,7 +2,7 @@
 
 Scope: how to see whether the latest batch is healthy, using the results the notebooks already save in the audit zone. The health check is `notebooks/07_pipeline_health.ipynb`. It is read-only: it reads `05-audit/data_quality/` and writes nothing.
 
-Batch: `batch_date = 2026-01-01`. Active entities: `orders`, `order_items`, `order_payments`, `customers`, `products`, `sellers`, `product_category_translation`. `geolocation` and `order_reviews` are pending team agreement and are not processed.
+Batch: `batch_date = 2026-01-01`. Active entities: `orders`, `order_items`, `order_payments`, `customers`, `products`, `sellers`, `product_category_translation`. `geolocation` and `order_reviews` are out of scope and are not processed.
 
 ## 1. What is checked, and where the result lives
 
