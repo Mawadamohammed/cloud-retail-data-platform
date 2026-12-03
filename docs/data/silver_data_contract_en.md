@@ -10,7 +10,7 @@
 | Validated by | `notebooks/01_data_profiling.ipynb` |
 | Consumers | Member 5 (Gold / Star Schema), Member 6 (BI and reporting) |
 | Upstream documents | `docs/data/data_contract.md`, `docs/data/data_dictionary.md`, `docs/data/source_schema.md`, `docs/data/data_profiling_report.md` |
-| Status | Draft: needs team sign-off on the open decisions in section 15 |
+| Status | Decisions in section 15 closed as implemented on 2026-12-03 |
 | Language | English edition. Arabic review copy: `docs/data/silver_data_contract.md` |
 
 ---
@@ -54,10 +54,10 @@ If the two documents disagree on a column name, a type or a decision, the upstre
 | `products` | `olist_products_dataset.csv` | Active |
 | `sellers` | `olist_sellers_dataset.csv` | Active |
 | `product_category_translation` | `product_category_name_translation.csv` | Active |
-| `order_reviews` | `olist_order_reviews_dataset.csv` | **Pending agreement**, blocked in code |
-| `geolocation` | `olist_geolocation_dataset.csv` | **Pending agreement**, blocked in code |
+| `order_reviews` | `olist_order_reviews_dataset.csv` | **Out of scope** (decision 2 in section 15), blocked in code |
+| `geolocation` | `olist_geolocation_dataset.csv` | **Out of scope** (decision 2 in section 15), blocked in code |
 
-The code refuses to run a pending entity unless `ALLOW_PENDING = True`, and that flag is only set after the team decides. The reason is that the upstream contract has not settled how these two files are used in the Star Schema.
+The code refuses to run these entities unless `ALLOW_PENDING = True`. The flag stays `False`: the two files are out of scope and the Star Schema does not use them.
 
 ### 1.2 Out of scope
 
@@ -109,7 +109,7 @@ Base: `abfss://retail-data@stretaildatalake01.dfs.core.windows.net/`
 | IDs keep their original case | Trim only | `customer_id` is left as it is |
 | Empty text `""` means NULL | Trim, then `""` becomes NULL | `" "` becomes NULL |
 | Status columns are lowercased | `order_status`, `payment_type` | `DELIVERED` becomes `delivered` |
-| City name case | **Not normalised** (open decision #5) | `sao paulo` and `São Paulo` stay as they are |
+| City name case | **Not normalised** (decision 5 in section 15) | `sao paulo` and `São Paulo` stay as they are |
 
 **Complete rename table:**
 
@@ -222,11 +222,11 @@ Base: `abfss://retail-data@stretaildatalake01.dfs.core.windows.net/`
 
 > Two manual rows are added **after** reconciliation and flagged with `_is_manual_addition = true`. Details in 9.3.
 
-### 6.8 `order_reviews` (7 columns) (**pending agreement**)
+### 6.8 `order_reviews` (7 columns) (**out of scope**)
 
 | Column | Type | Null | Rule / description |
 |---|---|---|---|
-| `review_id` | string | NN | Review identifier. Not unique in the source (98,410 distinct values over 99,224 rows), so it is not a key on its own; see open decision #6 |
+| `review_id` | string | NN | Review identifier. Not unique in the source (98,410 distinct values over 99,224 rows), so it is not a key on its own; see decision 6 in section 15 |
 | `order_id` | string | NN | FK to `orders` |
 | `review_score` | int | NN | 1 to 5. Out of range is a WARN, not a rejection |
 | `review_comment_title` | string | - | Comment title |
@@ -234,9 +234,9 @@ Base: `abfss://retail-data@stretaildatalake01.dfs.core.windows.net/`
 | `review_creation_date` | timestamp | NN | When the review was created |
 | `review_answer_timestamp` | timestamp | NN | When it was answered |
 
-**The deduplication key is still open** (open decision #6). The code uses `(review_id, order_id)` for now.
+**Deduplication key** (decision 6 in section 15): the code uses `(review_id, order_id)`. It only applies if the entity is enabled, and reviews are out of scope.
 
-### 6.9 `geolocation` (5 columns) (**pending agreement**)
+### 6.9 `geolocation` (5 columns) (**out of scope**)
 
 | Column | Type | Null | Rule / description |
 |---|---|---|---|
@@ -353,7 +353,7 @@ When a row has more than one reason, they are joined in `rejection_reason` with 
 | `unknown` category count equals 610 | products | Matches the profiling report |
 | Both manual translations are present | product_category_translation | Confirms the decision was applied |
 | Orders without items equals 775 | orders | The exclusion decision belongs to Member 5 |
-| Rejection rate at or below 5% | every entity | Initial threshold (open decision #4) |
+| Rejection rate at or below 5% | every entity | Threshold kept at 5% (decision 4 in section 15) |
 
 ---
 
@@ -402,10 +402,10 @@ These are the guarantees Members 5 and 6 build on. Each one has a check in `03_d
 |---|---|
 | Source completeness or freshness (the right row counts) | Member 2 (ingestion log) |
 | Business correctness (Net Sales, grain, Store = Sellers) | Member 5 and `data_contract.md` |
-| The orphan policy (reject or Unknown member) | **Still open**: open decision #1 |
+| The orphan policy (reject or Unknown member) | Decision 1 in section 15: orphans are not rejected in Silver, the FK check reports them, and Gold maps them to the Unknown member |
 | That `TS_FMT` matches the real files before the first run | Confirmed by `01_data_profiling` |
-| City name cleanliness (case and abbreviations) | Open decision #5 |
-| `review_id` as a valid key | Open decision #6 |
+| City name cleanliness (case and abbreviations) | Not normalised (decision 5 in section 15) |
+| `review_id` as a valid key | Decision 6 in section 15 (reviews are out of scope) |
 | The absence of extra columns: if the CSV gains a column, it appears in Silver as text and is not rejected | Schema review on every batch |
 
 ### 11.2 How consumers read Silver (Members 5 and 6)
@@ -439,7 +439,7 @@ These are the guarantees Members 5 and 6 build on. Each one has a check in `03_d
 | `Reconciliation FAILED` | A concurrent run on the same batch, or a partial write | Re-run the same `batch_date` after confirming no other job is running |
 | `schema: <col>` FAIL | A change in the cast rules or in the contract | Check section 6 and update both documents together |
 | `unknown` category count is not 610 | A different or incomplete products file | Check the source row count |
-| High rejection rate in `geolocation` (around 26%) | Full-row duplicates counted as rejections | Expected. The decision is open decision #3 |
+| High rejection rate in `geolocation` (around 26%) | Full-row duplicates counted as rejections | Expected. See decision 3 in section 15 (the entity is out of scope and blocked in code unless enabled) |
 
 ---
 
@@ -453,20 +453,20 @@ These are the guarantees Members 5 and 6 build on. Each one has a check in `03_d
 
 ---
 
-## 15. Open decisions (need a team decision)
+## 15. Decisions
 
-| # | Decision | Options | Current default in code | Owner | Impact if changed |
-|---|---|---|---|---|---|
-| 1 | Orphan rows (broken FK) | Reject in Quarantine, or add an Unknown member | **Not rejected**. Reported as a FAIL in the FK check | Member 1 and 5 | If rejected, Silver counts drop and `Input = Valid + Rejected` still holds |
-| 2 | Net Sales (with or without `freight_value`) | - | Out of scope | Member 5 | Gold only |
-| 3 | Handling duplicate `geolocation` rows | Reject, aggregate, or ignore | Rejected as `DUPLICATE_ROW` | Member 1 | The geolocation rejection rate |
-| 4 | Accepted rejection threshold | 5% initially | `THRESHOLD_PCT = 5.0` | Team | WARN or FAIL |
-| 5 | City name case normalisation | Normalise, or leave as is | Not normalised | Member 1 | Dimension values in Gold |
-| 6 | `order_reviews` key | `review_id` (not unique in the source), or `(review_id, order_id)` | `(review_id, order_id)` | Team | Duplicate reviews |
-| 7 | Date-order rules: WARN or reject | WARN, or reject | WARN | Team | Quarantine counts |
-| 8 | Excluding the 775 orders from Fact_Sales | - | Silver keeps them and the report counts them | Member 5 | Gold only |
+| # | Decision | Options | Behavior in code | Owner | Impact if changed | Status |
+|---|---|---|---|---|---|---|
+| 1 | Orphan rows (broken FK) | Reject in Quarantine, or add an Unknown member | **Not rejected** in Silver. The FK check reports a FAIL. Gold maps an FK without a match to the Unknown member (key -1) | Member 1 and 5 | If rejected, Silver counts drop and `Input = Valid + Rejected` still holds | Closed 2026-12-03: Unknown member |
+| 2 | Net Sales (with or without `freight_value`) | - | Gold: `net_sales` = item price; `freight_value` is a separate column | Member 5 | Gold only | Closed 2026-12-03: as implemented |
+| 3 | Handling duplicate `geolocation` rows | Reject, aggregate, or ignore | The entity is out of scope and blocked in code (`ALLOW_PENDING = False`). If it is enabled, duplicates are rejected as `DUPLICATE_ROW` | Member 1 | The geolocation rejection rate | Closed 2026-12-03: not applicable while out of scope |
+| 4 | Accepted rejection threshold | 5% initially | `THRESHOLD_PCT = 5.0` | Team | WARN or FAIL | Closed 2026-12-03: kept at 5% |
+| 5 | City name case normalisation | Normalise, or leave as is | Not normalised | Member 1 | Dimension values in Gold | Closed 2026-12-03: left as is |
+| 6 | `order_reviews` key | `review_id` (not unique in the source), or `(review_id, order_id)` | `(review_id, order_id)`, only if the entity is enabled; it is out of scope | Team | Duplicate reviews | Closed 2026-12-03: not applicable while out of scope |
+| 7 | Date-order rules: WARN or reject | WARN, or reject | WARN | Team | Quarantine counts | Closed 2026-12-03: WARN |
+| 8 | Excluding the 775 orders from Fact_Sales | - | Silver keeps them and the report counts them; Gold starts from `order_items`, so they are not in Fact_Sales | Member 5 | Gold only | Closed 2026-12-03: as implemented |
 
-Each decision is recorded here with its date, and the code is updated in the same pull request.
+Each decision is recorded here with its date, and the code is updated in the same pull request. The decisions above record the behavior of the current code; no code was changed to close them.
 
 ---
 
