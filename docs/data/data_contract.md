@@ -41,7 +41,7 @@ Raw files are kept unchanged, with their original names.
 | `01-raw/products/` | olist_products_dataset.csv, product_category_name_translation.csv |
 | `01-raw/customers/` | olist_customers_dataset.csv |
 | `01-raw/stores/` | olist_sellers_dataset.csv |
-| `01-raw/pending/` | olist_order_reviews_dataset.csv, olist_geolocation_dataset.csv (pending agreement) |
+| `01-raw/pending/` | olist_order_reviews_dataset.csv, olist_geolocation_dataset.csv (out of scope) |
 
 Other layers in the same container:
 
@@ -55,18 +55,20 @@ Other layers in the same container:
 Access: Synapse uses its Managed Identity. No SAS tokens or keys in code or on GitHub.
 The Silver layer rules are in `docs/data/silver_data_contract.md`. If anything conflicts, this document is the reference for names, types and decisions.
 
-## 7. Pending decisions
+## 7. Decisions
+
+All items below were closed on 2026-12-03 by recording what the current code does. No code was changed.
 
 | # | Decision | Owner | Status |
 |---|---|---|---|
-| 1 | Net Sales definition: does it include `freight_value`? | Member 5 | Open |
-| 2 | Are `order_reviews` and `geolocation` in project scope? | Member 1 | Open |
-| 3 | Missing product weight/dimensions (2 rows): quarantine or default value? | Member 4 | Open |
-| 4 | `payment_type = not_defined` (3 rows): keep or flag? | Member 4 | Open |
-| 5 | Synapse / ADLS Gen2 availability (affects paths and orchestration) | Member 1, Member 3 | Open |
-| 6 | Category `unknown` (610 products) has no row in the translation table | Member 4, Member 5 | Open: add a manual `unknown` row, or use a left join in Gold |
+| 1 | Net Sales definition: does it include `freight_value`? | Member 5 | Closed: Gold `net_sales` is the item price. `freight_value` is a separate column (`notebooks/04_silver_to_gold.ipynb`). |
+| 2 | Are `order_reviews` and `geolocation` in project scope? | Member 1 | Closed: out of scope. They are not processed (`ALLOW_PENDING = False` in `notebooks/02_bronze_to_silver.ipynb`) and are not used in the Star Schema. |
+| 3 | Missing product weight/dimensions (2 rows): quarantine or default value? | Member 4 | Closed: the rows are kept with NULL. Only `product_id` is required in Silver; the descriptive product columns may be NULL. |
+| 4 | `payment_type = not_defined` (3 rows): keep or flag? | Member 4 | Closed: kept as a normal value. No rule rejects or flags it (the column is only lowercased). |
+| 5 | Synapse / ADLS Gen2 availability (affects paths and orchestration) | Member 1, Member 3 | Closed: both are in use. Storage account `stretaildatalake01` (container `retail-data`), Synapse workspace `synapse-retail-mwd`, serverless SQL database `retail_dw`. |
+| 6 | Category `unknown` (610 products) has no row in the translation table | Member 4, Member 5 | Closed: left join in Gold. These products keep the category `unknown` (no manual row is added for it); `bi.vw_dim_product` shows it as `Unknown`. |
 
 ## 8. Null handling (agreed defaults)
 - Delivery/approval dates in `orders`: keep NULL (not an error).
 - `product_category_name` NULL → `unknown`.
-- A record is quarantined (with a reason) if: `order_id`, `product_id`, `seller_id` or `customer_id` is NULL or has no matching parent record.
+- A record is quarantined (with a reason) if `order_id`, `product_id`, `seller_id` or `customer_id` is NULL. A record whose parent does not exist is not quarantined in Silver; the foreign key check in notebook 03 reports it, and Gold maps it to the Unknown member (decision 1 in section 15 of the Silver data contract).
