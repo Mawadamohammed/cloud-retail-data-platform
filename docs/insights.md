@@ -179,7 +179,7 @@ What it shows:
 - Results describe one historical Olist extract. They are not a forecast.
 - Orders without items (775 in Silver) are not in the fact table by construction.
 - Only the five Gold tables are used. `order_payments`, `geolocation` and `order_reviews` are not part of these insights.
-- The model decisions (store = seller, net sales = price, canceled orders excluded) are listed in `docs/dimensional_model_documentation.md` as needing team sign-off.
+- The model decisions (store = seller, net sales = price, canceled orders excluded) are listed in `docs/dimensional_model_documentation.md` as design decisions.
 - The results were not compared with any source outside Gold and Silver.
 
 ## Cost of this analysis
