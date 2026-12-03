@@ -1,7 +1,7 @@
 # ADR 0005: Star schema at order-item grain
 
 Date: 2026-11-30
-Status: Implemented. The Gold documentation lists decisions 1 to 6 as closed as implemented on 2026-12-03; no team sign-off is recorded in this repository.
+Status: Implemented (documents current behaviour). Decisions 1 to 6 of the Gold documentation, dated 2026-12-03, describe what the Gold notebook does today.
 
 ## Context
 
