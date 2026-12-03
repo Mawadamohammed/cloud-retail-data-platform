@@ -120,6 +120,7 @@ data/sample/                        first 100 rows of each source CSV
 docs/                               data contract, dictionary, security, run evidence, lineage, insights, cost report, ADRs
 notebooks/                          Synapse notebooks 00 to 07
 pipelines/ingestion/                ingestion validation script and JSON run logs
+powerbi/                            Power BI report, screenshot and QA checks
 sql/                                reserved
 ```
 
