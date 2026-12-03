@@ -5,7 +5,9 @@
 ![Azure](https://img.shields.io/badge/Microsoft_Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
 ![Synapse](https://img.shields.io/badge/Synapse_Analytics-5B8CFF?style=for-the-badge)
 ![PySpark](https://img.shields.io/badge/PySpark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
 ![Status](https://img.shields.io/badge/Gold_layer-published_and_verified-2EA44F?style=for-the-badge)
+[![CI](https://github.com/shahdm-amr/cloud-retail-data-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shahdm-amr/cloud-retail-data-platform/actions/workflows/ci.yml)
 
 **[Overview](#overview) · [Architecture](#architecture) · [Layers](#layers) · [Dataset](#dataset) · [Star schema](#star-schema) · [Design choices](#design-choices) · [Run evidence](#run-evidence) · [How to run](#how-to-run)**
 
@@ -16,9 +18,9 @@
 <a id="overview"></a>
 <img src="assets/h_overview.svg" alt="Overview" width="100%"/>
 
-End-to-end data engineering project on Microsoft Azure. The Olist Brazilian e-commerce dataset lands as raw CSV files in an ADLS Gen2 data lake, is profiled and transformed into a governed Silver layer with PySpark on Azure Synapse Analytics, and is published as a Gold star schema in `03-curated`.
+End-to-end data engineering project on Microsoft Azure. The Olist Brazilian e-commerce dataset lands as raw CSV files in an ADLS Gen2 data lake, is profiled and transformed into a governed Silver layer with PySpark on Azure Synapse Analytics, and is published as a Gold star schema in `03-curated`. Power BI reads the Gold layer through Azure Synapse serverless SQL.
 
-Team project (DEPI), 6 members. Work in progress.
+Team project (DEPI), 6 members. Bronze, Silver and Gold are built and validated, and the Power BI dashboard is reconciled against Gold with SQL checks.
 
 <a id="architecture"></a>
 <img src="assets/h_architecture.svg" alt="Architecture" width="100%"/>
@@ -29,6 +31,7 @@ Team project (DEPI), 6 members. Work in progress.
 - **Zones:** `01-raw` (Bronze), `02-processed` (Silver, parquet), `04-quarantine` (rejected records with reason codes), `05-audit` (profiling, reconciliation and data-quality results), `03-curated` (Gold star schema, parquet).
 - **Compute:** Synapse workspace `synapse-retail-mwd`, Spark pool `sparkretail` (Small, auto-pause after 5 minutes).
 - **Access:** the workspace managed identity holds Storage Blob Data Contributor on the container. No account keys or SAS tokens are stored in this repository.
+- **Serving:** serverless SQL database `retail_dw` (views in schema `bi` over the Gold tables), read by a Power BI report in Import mode. Scripts are in `sql/`, the report is in `powerbi/`.
 
 <a id="layers"></a>
 <img src="assets/h_layers.svg" alt="Layers" width="100%"/>
@@ -42,6 +45,7 @@ Silver conventions (`docs/data/silver_data_contract_en.md`):
 - 775 orders without items are kept in Silver `orders` (Gold excludes them).
 - A missing product category becomes `unknown` (610 products at source).
 - `geolocation` and `order_reviews` are out of scope and are not processed (`ALLOW_PENDING` stays `False`).
+- The open decisions of the data contract were closed on 2026-12-03 by recording what the code does. No code was changed (`docs/data/data_contract.md`, section 7).
 
 <a id="dataset"></a>
 <img src="assets/h_dataset.svg" alt="Dataset" width="100%"/>
@@ -73,6 +77,10 @@ Latest full run (2026-11-29, batch `2026-01-01`): all 7 active entities processe
 
 Gold (2026-11-30, batch `2026-01-01`): notebook `04_silver_to_gold.ipynb` built the star schema into `03-curated` (`fact_sales` 112,108 rows, 0 rows pointing to an Unknown dimension key) and `05_gold_reconciliation_tests.ipynb` passed all checks: `fact_sales` row count equals valid Silver `order_items` (112,108), revenue 13,496,408.43 and freight 2,241,259.09 match Silver.
 
+Serving layer (2026-12-03): five SQL checks were run in Synapse serverless SQL (`retail_dw`, schema `bi`) and all match the Power BI dashboard: revenue R$ 13.50M, freight 2.24M, 98,205 orders, average order value 137.43. Queries and results: `powerbi/tests/test_sql_results.md`.
+
+![Power BI dashboard](powerbi/dashboard_screenshot.png)
+
 <img src="assets/evidence_3d.svg" alt="Synapse run evidence" width="100%"/>
 
 <a id="how-to-run"></a>
@@ -101,27 +109,32 @@ Prerequisites (Azure portal, resource group `rg-retail-data-platform`):
 - `pipelines/ingestion/validate_ingestion.py` checks per-file row counts of the 9 CSVs against `data/README.md` and writes a JSON log per run.
 - No secrets in this repository. Cloud access runs through the Synapse managed identity. Details: `docs/security.md`.
 - Budget `retail-budget` (20 USD/month, resource group scope, email alerts at 50, 80 and 100 percent) notifies but does not cap spend. The Spark pool auto-pauses after 5 idle minutes.
-  
+- Spend is tracked in `docs/cost_report.md`. The latest reading is 10.98 USD for the resource group (2026-12-01, a snapshot, not a live value).
+- GitHub Actions runs read-only checks on every push and pull request: notebooks are valid JSON, no secrets, README links and assets exist (`.github/workflows/ci.yml`).
+
 Documentation:
 
+- [Data contract](docs/data/data_contract.md), [Silver data contract](docs/data/silver_data_contract_en.md), [data dictionary](docs/data/data_dictionary.md), [source schema](docs/data/source_schema.md) and [profiling report](docs/data/data_profiling_report.md).
 - [Data lineage](docs/lineage.md): Bronze to Silver to Gold flow, notebooks, paths and keys, with diagrams.
 - [Business insights](docs/insights.md): five queries over the Gold tables, with results.
 - [Cost report](docs/cost_report.md): Azure spend, cost drivers and controls.
 - [Pipeline monitoring](docs/monitoring.md): how to check the health of a batch with the health check notebook.
 - [Incremental loading](docs/incremental_loading.md): how batches are handled today and a design for incremental loads (not implemented).
-- [Power BI report](powerbi/README.md): dashboard on the Gold star schema, with model notes and QA checks.
+- [Power BI report](powerbi/README.md): dashboard on the Gold star schema, with model notes and QA checks. SQL reconciliation results: [test results](powerbi/tests/test_sql_results.md).
 - [Architecture decision records](docs/adr/README.md): the main design decisions and their reasons.
 - [Security overview](docs/security.md), [dimensional model](docs/dimensional_model_documentation.md) and [run results](docs/run_results/README.md).
 
 Repository layout:
 
 ```
+.github/workflows/                  CI: read-only repository checks
+assets/                             README images
 data/sample/                        first 100 rows of each source CSV
 docs/                               data contract, dictionary, security, run evidence, lineage, insights, cost report, ADRs
 notebooks/                          Synapse notebooks 00 to 07
 pipelines/ingestion/                ingestion validation script and JSON run logs
 powerbi/                            Power BI report, screenshot and QA checks
-sql/                                reserved
+sql/                                serverless SQL scripts: database, external tables, bi views, queries, checks
 ```
 
 <a id="status"></a>
