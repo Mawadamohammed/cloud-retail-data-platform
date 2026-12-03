@@ -71,4 +71,4 @@ Input counts match the ingestion validation log `pipelines/ingestion/ingestion_l
 
 ### Pending entities
 
-`geolocation` (1,000,163 rows) and `order_reviews` (99,224 rows) passed ingestion validation but are not processed into Silver. They are pending team agreement and gated behind `ALLOW_PENDING`.
+`geolocation` (1,000,163 rows) and `order_reviews` (99,224 rows) passed ingestion validation but are not processed into Silver. They are out of scope and gated behind `ALLOW_PENDING`.

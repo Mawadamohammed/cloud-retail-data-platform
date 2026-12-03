@@ -88,7 +88,7 @@ Row counts of the run on batch `2026-01-01` (`docs/run_results/README.md`):
 | product_category_translation | 71 | 71 | 0 |
 | Total | 451,535 | 451,535 | 0 |
 
-Rule: input rows = valid rows + rejected rows, checked at the end of notebook 02. `geolocation` and `order_reviews` are pending team agreement and are gated by `ALLOW_PENDING`, so they have no Silver or Quarantine output.
+Rule: input rows = valid rows + rejected rows, checked at the end of notebook 02. `geolocation` and `order_reviews` are out of scope and are gated by `ALLOW_PENDING`, so they have no Silver or Quarantine output.
 
 ## 5. Audit outputs
 
