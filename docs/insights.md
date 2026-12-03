@@ -184,4 +184,4 @@ What it shows:
 
 ## Cost of this analysis
 
-The notebook reads Gold only and runs five aggregations over 112,108 fact rows on the existing `sparkretail` pool (Small, auto-pause after 5 idle minutes). The cost comes from the session time. The measured extra cost is pending: it will be added from Cost analysis (figure before and after the run, method in `docs/cost_report.md`) once Cost analysis has updated, which takes several hours.
+The notebook reads Gold only and runs five aggregations over 112,108 fact rows on the existing `sparkretail` pool (Small, auto-pause after 5 idle minutes). The cost comes from the session time. The extra cost of this notebook alone was not measured, because other Spark sessions ran in the same period and Cost analysis updates with a delay. The resource group total for November was 7.21 USD at 17:36 on 2026-11-30 and 10.98 USD on 2026-12-01 (see `docs/cost_report.md` section 1). That rise covers all sessions between the two readings and cannot be assigned to this notebook. The budget limit is 20 USD.
