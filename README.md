@@ -33,7 +33,7 @@ Team project (DEPI), 6 members. Bronze, Silver and Gold are built and validated,
 - **Zones:** `01-raw` (Bronze), `02-processed` (Silver, parquet), `04-quarantine` (rejected records with reason codes), `05-audit` (profiling, reconciliation and data-quality results), `03-curated` (Gold star schema, parquet).
 - **Compute:** Synapse workspace `synapse-retail-mwd`, Spark pool `sparkretail` (Small, auto-pause after 5 minutes).
 - **Access:** the workspace managed identity holds Storage Blob Data Contributor on the container. No account keys or SAS tokens are stored in this repository.
-- **Serving:** serverless SQL database `retail_dw` (views in schema `bi` over the Gold tables), read by a Power BI report in Import mode. Scripts are in `sql/`, the report is in `powerbi/`.
+- **Serving:** serverless SQL database `retail_dw` (views in schema `bi` over the Gold tables), read by a Power BI report in Import mode. This serverless database is the warehouse layer by design: external tables sit over the Gold Parquet files in `03-curated`, no dedicated SQL pool is provisioned, and the layer costs nothing when idle. Scripts are in `sql/`, the report is in `powerbi/`.
 
 <a id="layers"></a>
 <img src="assets/h_layers.svg" alt="Layers" width="100%"/>
