@@ -425,7 +425,7 @@ These are the guarantees Members 5 and 6 build on. Each one has a check in `03_d
 | Profiling | `05-audit/data_quality/profiling/entity=<e>/batch_date=<b>/` | `column, total_rows, null_or_empty, null_pct, distinct_values, entity, batch_date, profiled_at` |
 | Reconciliation | `05-audit/data_quality/reconciliation/entity=<e>/batch_date=<b>/` | `entity, batch_date, input_count, valid_count, rejected_count, reconciled, run_at` |
 | Quality results | `05-audit/data_quality/results/entity=<e>/batch_date=<b>/` | `check_name, status (PASS/FAIL/WARN), details, entity, batch_date, checked_at` |
-| Report (text) | `reports/data_quality_report.md` | Summary, checks table, rejection reason distribution |
+| Report (text) | `docs/run_results/README.md` | Summary, checks table, rejection reason distribution |
 
 ---
 
