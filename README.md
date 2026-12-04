@@ -147,6 +147,8 @@ Documentation:
 - [Power BI report](powerbi/README.md): dashboard on the Gold star schema, with model notes and QA checks. SQL reconciliation results: [test results](powerbi/tests/test_sql_results.md).
 - [Architecture decision records](docs/adr/README.md): the main design decisions and their reasons.
 - [Security overview](docs/security.md), [dimensional model](docs/dimensional_model_documentation.md) and [run results](docs/run_results/README.md).
+- [Delta Lake demo](notebooks/08_delta_lake_demo.ipynb): a Delta copy of Gold `fact_sales` with `OPTIMIZE ... ZORDER BY (date_key)` and its history; production Gold stays Parquet (ADR 0009).
+- [Dedicated pool load](sql/07_dedicated_pool_load.sql): the CTAS load of the 5 Gold tables into `sqlpoolretail`, which stays paused (ADR 0010).
 
 Repository layout:
 
@@ -155,7 +157,7 @@ Repository layout:
 assets/                             README images
 data/sample/                        first 100 rows of each source CSV
 docs/                               data contract, dictionary, security, run evidence, lineage, insights, cost report, ADRs
-notebooks/                          Synapse notebooks 00 to 07
+notebooks/                          Synapse notebooks 00 to 08
 pipelines/                          pipeline documentation (ingestion and orchestration)
 pipelines/ingestion/                ingestion validation script and JSON run logs
 powerbi/                            Power BI report, screenshot and QA checks
