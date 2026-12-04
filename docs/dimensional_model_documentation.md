@@ -95,6 +95,7 @@ Implemented in `05_gold_reconciliation_tests.ipynb` (fails loudly on any violati
 2. **Grain check:** no duplicate (order_id, order_item_id) in Fact_Sales.
 3. **Referential integrity:** zero orphan FKs (fact anti-join each dimension = 0 rows). Each dimension must contain exactly one Unknown row (`-1`). The notebook also **reports** how many fact rows point to Unknown per key (expected 0). This count is informational and does not fail the run.
 4. **Row-count reconciliation:** Fact_Sales rows = Silver order_items joined to non-canceled orders.
+   - Worked on the 2026-01-01 batch: Silver order_items has 112,650 rows, of which 542 belong to the 461 canceled orders, leaving 112,108 in Fact_Sales. At order level, 99,441 Silver orders minus 775 orders with no items minus those 461 canceled orders leaves 98,205 distinct orders in the fact. The only filter is order_status != 'canceled' and no row is rejected.
 5. **Revenue reconciliation:** sum(sales_amount) matches Silver within 0.01.
 6. **Freight reconciliation:** sum(freight_value) matches Silver within 0.01.
 7. **Null checks:** no null keys or measures in the fact.
