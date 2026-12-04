@@ -34,3 +34,7 @@ Within a zone, data is grouped as `<group>/<entity>/` (for example `02-processed
 - `README.md`, Architecture section; `docs/architecture_diagram.png`.
 - Gold written to `03-curated` by `notebooks/04_silver_to_gold.ipynb`.
 
+## Amendment 2026-12-04
+
+The architecture diagram moved: the README Architecture section now shows `assets/architecture_3d.svg`, and the older `docs/architecture_diagram.png` was removed from the repository. The decision and the rest of the evidence above are unchanged.
+
