@@ -3,15 +3,15 @@
 | Field | Value |
 |---|---|
 | Document ID | `docs/data/silver_data_contract_en.md` |
-| Version | 1.5 (draft for team review) |
-| Date | 2026-11-28 |
+| Version | 1.6 |
+| Date | 2026-12-03 |
 | Owner | Member 4 (PySpark & Data Quality), Mawada |
 | Implemented by | `notebooks/02_bronze_to_silver.ipynb`, `notebooks/03_data_quality.ipynb` |
 | Validated by | `notebooks/01_data_profiling.ipynb` |
 | Consumers | Member 5 (Gold / Star Schema), Member 6 (BI and reporting) |
 | Upstream documents | `docs/data/data_contract.md`, `docs/data/data_dictionary.md`, `docs/data/source_schema.md`, `docs/data/data_profiling_report.md` |
 | Status | Decisions in section 15 closed as implemented on 2026-12-03 |
-| Language | English edition. Arabic review copy: `docs/data/silver_data_contract.md` |
+| Language | English edition |
 
 ---
 
@@ -449,7 +449,7 @@ These are the guarantees Members 5 and 6 build on. Each one has a check in `03_d
 2. Run `02_bronze_to_silver` for each entity in the order given in section 3.
 3. Run `03_data_quality` for each entity.
 4. Expected result: every check `PASS`, `WARN` only for the rules in 9.4, and every `WARN` recorded in the report with the team's decision.
-5. Keep the screenshots in `docs/screenshots/`. They are supporting evidence, not a substitute for the audit numbers.
+5. Keep the screenshots in `docs/run_results/`. They are supporting evidence, not a substitute for the audit numbers.
 
 ---
 
@@ -490,6 +490,7 @@ Each decision is recorded here with its date, and the code is updated in the sam
 | 1.3 | 2026-11-28 | Legacy path removed: the experimental `wasbs` / `euidatapipe01` option and its SAS-from-Key-Vault note are gone. ADLS Gen2 through the Synapse Managed Identity is now the only storage path | Member 4 |
 | 1.4 | 2026-11-29 | Storage account name corrected from `stretaildatalake` to `stretaildatalake01`, matching the live account. No other change | Member 4 |
 | 1.5 | 2026-11-29 | Partition column renamed from `_batch_date` to `batch_date`. Spark treats directories whose names start with an underscore as hidden, so reads over the partitioned Silver and Quarantine paths found no files (UNABLE_TO_INFER_SCHEMA). No other change | Member 4 |
+| 1.6 | 2026-12-03 | Decisions in section 15 closed as implemented; no code changed. Header row, language note and screenshots path corrected to match the repository | Member 4 |
 
 ---
 
