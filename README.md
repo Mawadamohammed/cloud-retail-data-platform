@@ -29,9 +29,12 @@ Team project (DEPI), 6 members. Bronze, Silver and Gold are built and validated,
 
 <img src="assets/flow_3d.svg" alt="Data flow from Olist CSV through Bronze, Silver and Gold" width="100%"/>
 
+![Azure architecture diagram](docs/architecture_diagram.png)
+
 - **Storage:** ADLS Gen2 account `stretaildatalake01` (hierarchical namespace on), container `retail-data`, resource group `rg-retail-data-platform` (Poland Central).
 - **Zones:** `01-raw` (Bronze), `02-processed` (Silver, parquet), `04-quarantine` (rejected records with reason codes), `05-audit` (profiling, reconciliation and data-quality results), `03-curated` (Gold star schema, parquet).
 - **Compute:** Synapse workspace `synapse-retail-mwd`, Spark pool `sparkretail` (Small, auto-pause after 5 minutes).
+- **Orchestration:** the Synapse pipeline `pl_retail_end_to_end` runs notebooks 00 and 02 to 07 in order. It is triggered by hand, with no schedule. First run 2026-12-04: all 7 activities Succeeded. Details: `pipelines/pipeline_documentation.md`, section 12.
 - **Access:** the workspace managed identity holds Storage Blob Data Contributor on the container. No account keys or SAS tokens are stored in this repository.
 - **Serving:** serverless SQL database `retail_dw` (views in schema `bi` over the Gold tables), read by a Power BI report in Import mode. This serverless database is the warehouse layer by design: external tables sit over the Gold Parquet files in `03-curated`, no dedicated SQL pool is provisioned, and the layer costs nothing when idle. Scripts are in `sql/`, the report is in `powerbi/`.
 
@@ -58,6 +61,8 @@ Olist Brazilian E-Commerce Public Dataset (Kaggle): 9 CSV files, about 100k orde
 <img src="assets/h_star.svg" alt="Star schema" width="100%"/>
 
 <img src="assets/star_3d.svg" alt="Gold layer star schema" width="100%"/>
+
+![Gold star schema diagram](docs/star_schema_diagram.png)
 
 <a id="design-choices"></a>
 <img src="assets/h_design.svg" alt="Design choices" width="100%"/>
@@ -90,9 +95,13 @@ Results at a glance (all values come from the documents in the right column):
 
 Latest full run (2026-11-29, batch `2026-01-01`): all 7 active entities processed end to end, rejected = 0 everywhere, all data-quality checks PASS, one WARN (9 zero-value payments in `order_payments`). Screenshots below are from `docs/run_results/` (00 covers the 9 source files; 01 to 03 show the `orders` entity).
 
-Gold (2026-11-30, batch `2026-01-01`): notebook `04_silver_to_gold.ipynb` built the star schema into `03-curated` (`fact_sales` 112,108 rows, 0 rows pointing to an Unknown dimension key) and `05_gold_reconciliation_tests.ipynb` passed all checks: `fact_sales` row count equals valid Silver `order_items` (112,108), revenue 13,496,408.43 and freight 2,241,259.09 match Silver.
+Gold (2026-11-30, batch `2026-01-01`): notebook `04_silver_to_gold.ipynb` built the star schema into `03-curated` (`fact_sales` 112,108 rows, 0 rows pointing to an Unknown dimension key) and `05_gold_reconciliation_tests.ipynb` passed all checks: `fact_sales` row count equals the Silver `order_items` of non-canceled orders (112,108; Silver has 112,650 items in total), revenue 13,496,408.43 and freight 2,241,259.09 match Silver.
 
 Serving layer (2026-12-03): five SQL checks were run in Synapse serverless SQL (`retail_dw`, schema `bi`) and all match the Power BI dashboard: revenue R$ 13.50M, freight 2.24M, 98,205 orders, average order value 137.43. Queries and results: `powerbi/tests/test_sql_results.md`.
+
+Orchestration (2026-12-04): the pipeline `pl_retail_end_to_end` ran notebooks 00 and 02 to 07 in order and all 7 activities Succeeded (run `04a10cef-fd6e-4d24-8866-43ac9b012da1`, about 14.5 minutes). Details: `docs/run_results/README.md` and `pipelines/pipeline_documentation.md`.
+
+![Synapse pipeline run](docs/run_results/pipeline_run_monitor.png)
 
 ![Power BI dashboard](powerbi/dashboard_screenshot.png)
 
@@ -125,7 +134,7 @@ Prerequisites (Azure portal, resource group `rg-retail-data-platform`):
 - No secrets in this repository. Cloud access runs through the Synapse managed identity. Details: `docs/security.md`.
 - Budget `retail-budget` (20 USD/month, resource group scope, email alerts at 50, 80 and 100 percent) notifies but does not cap spend. The Spark pool auto-pauses after 5 idle minutes.
 - Spend is tracked in `docs/cost_report.md`. The latest reading is 10.98 USD for the resource group (2026-12-01, a snapshot, not a live value).
-- GitHub Actions runs read-only checks on every push and pull request: notebooks are valid JSON, no secrets, README links and assets exist (`.github/workflows/ci.yml`).
+- GitHub Actions runs read-only checks on every push and pull request: notebooks are valid JSON, the ingestion script compiles and no notebook or script holds a machine-specific path, no secrets, README links and assets exist (`.github/workflows/ci.yml`).
 
 Documentation:
 
@@ -134,6 +143,7 @@ Documentation:
 - [Business insights](docs/insights.md): five queries over the Gold tables, with results.
 - [Cost report](docs/cost_report.md): Azure spend, cost drivers and controls.
 - [Pipeline monitoring](docs/monitoring.md): how to check the health of a batch with the health check notebook.
+- [Pipeline documentation](pipelines/pipeline_documentation.md): ingestion validation and the Synapse orchestration pipeline `pl_retail_end_to_end`.
 - [Incremental loading](docs/incremental_loading.md): how batches are handled today and a design for incremental loads (not implemented).
 - [Power BI report](powerbi/README.md): dashboard on the Gold star schema, with model notes and QA checks. SQL reconciliation results: [test results](powerbi/tests/test_sql_results.md).
 - [Architecture decision records](docs/adr/README.md): the main design decisions and their reasons.
@@ -147,6 +157,7 @@ assets/                             README images
 data/sample/                        first 100 rows of each source CSV
 docs/                               data contract, dictionary, security, run evidence, lineage, insights, cost report, ADRs
 notebooks/                          Synapse notebooks 00 to 07
+pipelines/                          pipeline documentation (ingestion and orchestration)
 pipelines/ingestion/                ingestion validation script and JSON run logs
 powerbi/                            Power BI report, screenshot and QA checks
 sql/                                serverless SQL scripts: database, external tables, bi views, queries, checks
