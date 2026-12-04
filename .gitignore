@@ -8,3 +8,9 @@ __pycache__/
 # Secrets
 .env
 *.key
+
+# Local Python environment and editor leftovers
+.venv/
+venv/
+*.pyc
+~$*.pbix
