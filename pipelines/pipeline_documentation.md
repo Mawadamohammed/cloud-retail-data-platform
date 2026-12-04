@@ -1,7 +1,7 @@
-# Ingestion Documentation
+# Pipeline Documentation
 
 **Owner:** Member 2, Data Sources & Ingestion
-**Branch:** `feature/ingestion`
+**Branch:** `main`
 
 ## 1. Purpose
 
