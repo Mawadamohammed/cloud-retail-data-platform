@@ -43,7 +43,10 @@ Set `RAISE_ON_FAIL = True` in the configuration cell to make the notebook stop w
 1. `00_validate_ingestion` (all 9 files).
 2. `01_data_profiling`, `02_bronze_to_silver`, `03_data_quality`, one entity per run, for each active entity.
 3. `04_silver_to_gold`, then `05_gold_reconciliation_tests`.
-4. `07_pipeline_health` to see the state of the whole batch.
+4. `06_business_insights` for the read-only queries over Gold.
+5. `07_pipeline_health` to see the state of the whole batch.
+
+The Synapse pipeline `pl_retail_end_to_end` runs notebooks 00 and 02 to 07 in this order (section 8); notebook 01 stays manual.
 
 ## 4. What to do when a status is not PASS
 
@@ -62,7 +65,7 @@ Known WARN in the latest full run: 9 rows in `order_payments` have `payment_valu
 - The health check shows the state saved by the last run of each notebook. It does not re-run any check and does not look at the data itself.
 - Notebook 05 saves nothing, so Gold results are not part of the health check. The Gold run result is in `docs/dimensional_model_documentation.md` (section 7).
 - There is no scheduled run and no alert on a failure. The notebooks can be run by hand, or through the Synapse pipeline `pl_retail_end_to_end` (section 8), which is triggered by hand.
-  
+
 ## 6. Cost
 
 One short Spark session on the existing `sparkretail` pool (Small, auto-pause after 5 idle minutes): about fifteen small Parquet reads and no write. The cost comes from the session time. Stop the session after the run. The measured cost is not recorded here yet; see `docs/cost_report.md` for how to read it.
