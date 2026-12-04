@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1012 300" width="1012" height="300">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1012 320" width="1012" height="320">
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050b1a"/><stop offset=".55" stop-color="#0a1633"/><stop offset="1" stop-color="#0b1d3f"/></linearGradient>
 <linearGradient id="tt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fd0ff"/><stop offset=".5" stop-color="#5b8cff"/><stop offset="1" stop-color="#b58bff"/></linearGradient>
@@ -6,72 +6,90 @@
 <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
 <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#5b8cff" opacity=".25"/></pattern>
-
 </defs>
-<rect width="1012" height="300" rx="14" fill="url(#bg)"/><rect width="1012" height="300" rx="14" fill="url(#dots)"/>
-<line x1="95" y1="120" x2="920" y2="120" stroke="#6fb2ff" stroke-width="3" stroke-opacity=".3"/>
-<line x1="95" y1="120" x2="920" y2="120" stroke="#bfe6ff" stroke-width="3" stroke-dasharray="10 14"><animate attributeName="stroke-dashoffset" values="48;0" dur="1.5s" repeatCount="indefinite"/></line>
-<circle r="6" fill="#fff" filter="url(#glow)"><animateMotion dur="6s" begin="0.0s" repeatCount="indefinite" path="M95,120 L920,120"/></circle>
-<circle r="6" fill="#fff" filter="url(#glow)"><animateMotion dur="6s" begin="1.2s" repeatCount="indefinite" path="M95,120 L920,120"/></circle>
-<circle r="6" fill="#fff" filter="url(#glow)"><animateMotion dur="6s" begin="2.4s" repeatCount="indefinite" path="M95,120 L920,120"/></circle>
-<circle r="6" fill="#fff" filter="url(#glow)"><animateMotion dur="6s" begin="3.5999999999999996s" repeatCount="indefinite" path="M95,120 L920,120"/></circle>
-<circle r="6" fill="#fff" filter="url(#glow)"><animateMotion dur="6s" begin="4.8s" repeatCount="indefinite" path="M95,120 L920,120"/></circle>
+<rect width="1012" height="320" rx="14" fill="url(#bg)"/><rect width="1012" height="320" rx="14" fill="url(#dots)"/>
+<line x1="78.0" y1="118" x2="936.1999999999999" y2="118" stroke="#6fb2ff" stroke-width="3" stroke-opacity=".3"/>
+<line x1="78.0" y1="118" x2="936.1999999999999" y2="118" stroke="#bfe6ff" stroke-width="3" stroke-dasharray="10 14"><animate attributeName="stroke-dashoffset" values="48;0" dur="1.5s" repeatCount="indefinite"/></line>
+<circle r="6" fill="#fff" filter="url(#glow)"><animateMotion dur="6s" begin="0.0s" repeatCount="indefinite" path="M78.0,118 L936.1999999999999,118"/></circle>
+<circle r="6" fill="#fff" filter="url(#glow)"><animateMotion dur="6s" begin="1.2s" repeatCount="indefinite" path="M78.0,118 L936.1999999999999,118"/></circle>
+<circle r="6" fill="#fff" filter="url(#glow)"><animateMotion dur="6s" begin="2.4s" repeatCount="indefinite" path="M78.0,118 L936.1999999999999,118"/></circle>
+<circle r="6" fill="#fff" filter="url(#glow)"><animateMotion dur="6s" begin="3.6s" repeatCount="indefinite" path="M78.0,118 L936.1999999999999,118"/></circle>
+<circle r="6" fill="#fff" filter="url(#glow)"><animateMotion dur="6s" begin="4.8s" repeatCount="indefinite" path="M78.0,118 L936.1999999999999,118"/></circle>
 <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" begin="0.0s" repeatCount="indefinite"/>
-<ellipse cx="95" cy="132.5" rx="36.0" ry="12.0" fill="#5fe3c0" opacity=".35" filter="url(#soft)"/>
-<polygon points="65,89.0 95,104.0 95,131.0 65,116.0" fill="#2a9c80"/>
-<polygon points="95,104.0 125,89.0 125,116.0 95,131.0" fill="#1f7560"/>
-<polygon points="95,74.0 125,89.0 95,104.0 65,89.0" fill="#5fe3c0" stroke="#fff" stroke-opacity=".6"/>
+<ellipse cx="78.0" cy="130.5" rx="34" ry="11" fill="#5fe3c0" opacity=".35" filter="url(#soft)"/>
+<polygon points="48.0,87 78.0,102 78.0,129 48.0,114" fill="#2a9c80"/>
+<polygon points="78.0,102 108.0,87 108.0,114 78.0,129" fill="#1f7560"/>
+<polygon points="78.0,72 108.0,87 78.0,102 48.0,87" fill="#5fe3c0" stroke="#fff" stroke-opacity=".6"/>
 </g>
-<text x="95" y="105" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="900" fill="#0a1633">00</text>
-<text x="95" y="190" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="12.5" fill="#5fe3c0">validate_ingestion</text>
-<text x="95" y="208" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#8fa6d4">done</text>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" begin="0.5s" repeatCount="indefinite"/>
-<ellipse cx="260" cy="132.5" rx="36.0" ry="12.0" fill="#6aa8ff" opacity=".35" filter="url(#soft)"/>
-<polygon points="230,89.0 260,104.0 260,131.0 230,116.0" fill="#2f5fcf"/>
-<polygon points="260,104.0 290,89.0 290,116.0 260,131.0" fill="#22449a"/>
-<polygon points="260,74.0 290,89.0 260,104.0 230,89.0" fill="#6aa8ff" stroke="#fff" stroke-opacity=".6"/>
+<text x="78.0" y="103" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="900" fill="#0a1633">00</text>
+<text x="78.0" y="190" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="11" fill="#5fe3c0">validate_ingestion</text>
+<text x="78.0" y="208" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#5fe3c0">pipeline</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" begin="0.4s" repeatCount="indefinite"/>
+<ellipse cx="200.6" cy="130.5" rx="34" ry="11" fill="#6aa8ff" opacity=".35" filter="url(#soft)"/>
+<polygon points="170.6,87 200.6,102 200.6,129 170.6,114" fill="#2f5fcf"/>
+<polygon points="200.6,102 230.6,87 230.6,114 200.6,129" fill="#22449a"/>
+<polygon points="200.6,72 230.6,87 200.6,102 170.6,87" fill="#6aa8ff" stroke="#fff" stroke-opacity=".6"/>
 </g>
-<text x="260" y="105" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="900" fill="#0a1633">01</text>
-<text x="260" y="190" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="12.5" fill="#6aa8ff">data_profiling</text>
-<text x="260" y="208" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#8fa6d4">done</text>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" begin="1.0s" repeatCount="indefinite"/>
-<ellipse cx="425" cy="132.5" rx="36.0" ry="12.0" fill="#9fd4ff" opacity=".35" filter="url(#soft)"/>
-<polygon points="395,89.0 425,104.0 425,131.0 395,116.0" fill="#8b97ab"/>
-<polygon points="425,104.0 455,89.0 455,116.0 425,131.0" fill="#667186"/>
-<polygon points="425,74.0 455,89.0 425,104.0 395,89.0" fill="#cfd8e6" stroke="#fff" stroke-opacity=".6"/>
+<text x="200.6" y="103" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="900" fill="#0a1633">01</text>
+<text x="200.6" y="190" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="11" fill="#6aa8ff">data_profiling</text>
+<text x="200.6" y="208" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#ffbd2e">manual</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" begin="0.8s" repeatCount="indefinite"/>
+<ellipse cx="323.2" cy="130.5" rx="34" ry="11" fill="#cfd8e6" opacity=".35" filter="url(#soft)"/>
+<polygon points="293.2,87 323.2,102 323.2,129 293.2,114" fill="#8b97ab"/>
+<polygon points="323.2,102 353.2,87 353.2,114 323.2,129" fill="#667186"/>
+<polygon points="323.2,72 353.2,87 323.2,102 293.2,87" fill="#cfd8e6" stroke="#fff" stroke-opacity=".6"/>
 </g>
-<text x="425" y="105" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="900" fill="#0a1633">02</text>
-<text x="425" y="190" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="12.5" fill="#9fd4ff">bronze_to_silver</text>
-<text x="425" y="208" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#8fa6d4">done</text>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" begin="1.5s" repeatCount="indefinite"/>
-<ellipse cx="590" cy="132.5" rx="36.0" ry="12.0" fill="#b58bff" opacity=".35" filter="url(#soft)"/>
-<polygon points="560,89.0 590,104.0 590,131.0 560,116.0" fill="#7a52c7"/>
-<polygon points="590,104.0 620,89.0 620,116.0 590,131.0" fill="#5a3a98"/>
-<polygon points="590,74.0 620,89.0 590,104.0 560,89.0" fill="#b58bff" stroke="#fff" stroke-opacity=".6"/>
+<text x="323.2" y="103" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="900" fill="#0a1633">02</text>
+<text x="323.2" y="190" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="11" fill="#9fd4ff">bronze_to_silver</text>
+<text x="323.2" y="208" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#5fe3c0">pipeline</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" begin="1.2s" repeatCount="indefinite"/>
+<ellipse cx="445.79999999999995" cy="130.5" rx="34" ry="11" fill="#b58bff" opacity=".35" filter="url(#soft)"/>
+<polygon points="415.79999999999995,87 445.79999999999995,102 445.79999999999995,129 415.79999999999995,114" fill="#7a52c7"/>
+<polygon points="445.79999999999995,102 475.79999999999995,87 475.79999999999995,114 445.79999999999995,129" fill="#5a3a98"/>
+<polygon points="445.79999999999995,72 475.79999999999995,87 445.79999999999995,102 415.79999999999995,87" fill="#b58bff" stroke="#fff" stroke-opacity=".6"/>
 </g>
-<text x="590" y="105" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="900" fill="#0a1633">03</text>
-<text x="590" y="190" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="12.5" fill="#b58bff">data_quality</text>
-<text x="590" y="208" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#8fa6d4">done</text>
+<text x="445.79999999999995" y="103" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="900" fill="#0a1633">03</text>
+<text x="445.79999999999995" y="190" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="11" fill="#b58bff">data_quality</text>
+<text x="445.79999999999995" y="208" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#5fe3c0">pipeline</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" begin="1.6s" repeatCount="indefinite"/>
+<ellipse cx="568.4" cy="130.5" rx="34" ry="11" fill="#ffd15a" opacity=".35" filter="url(#soft)"/>
+<polygon points="538.4,87 568.4,102 568.4,129 538.4,114" fill="#c4902a"/>
+<polygon points="568.4,102 598.4,87 598.4,114 568.4,129" fill="#98691a"/>
+<polygon points="568.4,72 598.4,87 568.4,102 538.4,87" fill="#ffd15a" stroke="#fff" stroke-opacity=".6"/>
+</g>
+<text x="568.4" y="103" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="900" fill="#0a1633">04</text>
+<text x="568.4" y="190" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="11" fill="#ffd15a">silver_to_gold</text>
+<text x="568.4" y="208" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#5fe3c0">pipeline</text>
 <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" begin="2.0s" repeatCount="indefinite"/>
-<ellipse cx="755" cy="132.5" rx="36.0" ry="12.0" fill="#ffcf4a" opacity=".35" filter="url(#soft)"/>
-<polygon points="725,89.0 755,104.0 755,131.0 725,116.0" fill="#c4902a"/>
-<polygon points="755,104.0 785,89.0 785,116.0 755,131.0" fill="#98691a"/>
-<polygon points="755,74.0 785,89.0 755,104.0 725,89.0" fill="#ffd15a" stroke="#fff" stroke-opacity=".6"/>
+<ellipse cx="691.0" cy="130.5" rx="34" ry="11" fill="#ffd15a" opacity=".35" filter="url(#soft)"/>
+<polygon points="661.0,87 691.0,102 691.0,129 661.0,114" fill="#c4902a"/>
+<polygon points="691.0,102 721.0,87 721.0,114 691.0,129" fill="#98691a"/>
+<polygon points="691.0,72 721.0,87 691.0,102 661.0,87" fill="#ffd15a" stroke="#fff" stroke-opacity=".6"/>
 </g>
-<text x="755" y="105" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="900" fill="#0a1633">04</text>
-<text x="755" y="190" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="12.5" fill="#ffcf4a">silver_to_gold</text>
-<text x="755" y="208" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#8fa6d4">done</text>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" begin="2.5s" repeatCount="indefinite"/>
-<ellipse cx="920" cy="132.5" rx="36.0" ry="12.0" fill="#ffcf4a" opacity=".35" filter="url(#soft)"/>
-<polygon points="890,89.0 920,104.0 920,131.0 890,116.0" fill="#c4902a"/>
-<polygon points="920,104.0 950,89.0 950,116.0 920,131.0" fill="#98691a"/>
-<polygon points="920,74.0 950,89.0 920,104.0 890,89.0" fill="#ffd15a" stroke="#fff" stroke-opacity=".6"/>
+<text x="691.0" y="103" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="900" fill="#0a1633">05</text>
+<text x="691.0" y="190" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="11" fill="#ffd15a">gold_reconcile</text>
+<text x="691.0" y="208" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#5fe3c0">pipeline</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" begin="2.4s" repeatCount="indefinite"/>
+<ellipse cx="813.5999999999999" cy="130.5" rx="34" ry="11" fill="#ff9d4d" opacity=".35" filter="url(#soft)"/>
+<polygon points="783.5999999999999,87 813.5999999999999,102 813.5999999999999,129 783.5999999999999,114" fill="#c47530"/>
+<polygon points="813.5999999999999,102 843.5999999999999,87 843.5999999999999,114 813.5999999999999,129" fill="#8e531f"/>
+<polygon points="813.5999999999999,72 843.5999999999999,87 813.5999999999999,102 783.5999999999999,87" fill="#ff9d4d" stroke="#fff" stroke-opacity=".6"/>
 </g>
-<text x="920" y="105" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="900" fill="#0a1633">05</text>
-<text x="920" y="190" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="12.5" fill="#ffcf4a">gold_reconciliation</text>
-<text x="920" y="208" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#8fa6d4">done</text>
+<text x="813.5999999999999" y="103" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="900" fill="#0a1633">06</text>
+<text x="813.5999999999999" y="190" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="11" fill="#ff9d4d">business_insights</text>
+<text x="813.5999999999999" y="208" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#5fe3c0">pipeline</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" begin="2.8s" repeatCount="indefinite"/>
+<ellipse cx="936.1999999999999" cy="130.5" rx="34" ry="11" fill="#5fe3c0" opacity=".35" filter="url(#soft)"/>
+<polygon points="906.1999999999999,87 936.1999999999999,102 936.1999999999999,129 906.1999999999999,114" fill="#2a9c80"/>
+<polygon points="936.1999999999999,102 966.1999999999999,87 966.1999999999999,114 936.1999999999999,129" fill="#1f7560"/>
+<polygon points="936.1999999999999,72 966.1999999999999,87 936.1999999999999,102 906.1999999999999,87" fill="#5fe3c0" stroke="#fff" stroke-opacity=".6"/>
+</g>
+<text x="936.1999999999999" y="103" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="900" fill="#0a1633">07</text>
+<text x="936.1999999999999" y="190" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="11" fill="#5fe3c0">pipeline_health</text>
+<text x="936.1999999999999" y="208" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#5fe3c0">pipeline</text>
 <text x="40" y="44" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="4" fill="#7fb5ff">RUN ORDER</text>
-<text x="506.0" y="262" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#b6c6e6">Notebooks 01 to 03 run once per entity: set ENTITY, run 01, then 02, then 03, repeat for the next entity.</text>
-<text x="506.0" y="282" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="12" fill="#6f86b8">Synapse Studio · Spark pool sparkretail · BATCH_DATE 2026-01-01</text>
-<rect x="1" y="1" width="1010" height="298" rx="14" fill="none" stroke="#2c4f9e" stroke-opacity=".6" stroke-width="2"/>
+<text x="506" y="246" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#b6c6e6">Synapse pipeline pl_retail_end_to_end runs 00, then 02 to 07, in order. Notebook 01 stays manual: its Part 2 is local pandas code.</text>
+<text x="506" y="266" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#b6c6e6">Notebooks 01 to 03 run once per entity: set ENTITY, run 01, then 02, then 03, repeat for the next entity.</text>
+<text x="506" y="296" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="12" fill="#6f86b8">Synapse Studio  ·  Spark pool sparkretail  ·  BATCH_DATE 2026-01-01</text>
+<rect x="1" y="1" width="1010" height="318" rx="14" fill="none" stroke="#2c4f9e" stroke-opacity=".6" stroke-width="2"/>
 </svg>

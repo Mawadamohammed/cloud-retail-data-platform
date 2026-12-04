@@ -1,7 +1,7 @@
-# Ingestion Documentation
+# Pipeline Documentation
 
 **Owner:** Member 2, Data Sources & Ingestion
-**Branch:** `feature/ingestion`
+**Branch:** `main`
 
 ## 1. Purpose
 
@@ -111,7 +111,7 @@ The local runs confirm that the original files match the profiling numbers. The 
 
 | Plan | Actual | Reason / status |
 |---|---|---|
-| Ingestion Pipeline: Synapse Copy Data activity | Validation script and Synapse notebook | Synapse and the Spark pool are available, but no Copy Data pipeline was built. Orchestrating all stages in one Synapse pipeline is Phase 7 and is still open. |
+| Ingestion Pipeline: Synapse Copy Data activity | Validation script and Synapse notebook | No Copy Data pipeline was built. Orchestrating all stages in one Synapse pipeline (Phase 7) is done: `pl_retail_end_to_end`, see section 12. Ingestion itself stays a manual upload followed by validation. |
 | Upload by Member 2 | Upload by Member 4 | Agreed in the team. Member 2 verifies the upload. |
 | Ingestion metadata in `05-audit/ingestion/` | Notebook results in `05-audit/data_quality/ingestion_validation/`, script logs in `pipelines/ingestion/` | The folder name differs from the plan. |
 
@@ -123,4 +123,22 @@ The local runs confirm that the original files match the profiling numbers. The 
 
 ## 11. Open items
 
-- [ ] Decide whether the Synapse pipeline that will run all stages (Phase 7) includes an ingestion step, or ingestion stays a manual upload followed by validation.
+- [x] Decided on 2026-12-04: the Phase 7 pipeline runs validation (notebook 00) but no ingestion step. Ingestion stays a manual upload followed by validation. See section 12.
+
+## 12. Orchestration pipeline (Phase 7)
+
+Added 2026-12-04. `pl_retail_end_to_end` in workspace `synapse-retail-mwd` runs the stages in order with On-success links: `00_validate_ingestion`, `02_bronze_to_silver`, `03_data_quality`, `04_silver_to_gold`, `05_gold_reconciliation_tests`, `06_business_insights`, `07_pipeline_health`. It is triggered by hand; there is no schedule.
+
+- Parameters: `ENTITY = orders` and `BATCH_DATE = 2026-01-01` on notebooks 02 and 03, the only activities with a parameters cell. The other notebooks use their built-in defaults, which point at the same batch.
+- Notebook 01 is not part of the pipeline. Its Part 2 is local pandas code, marked "Not for running on Synapse", that reads CSVs from a folder on a local machine; a pipeline runs the whole notebook, so 01 fails in pipeline mode with FileNotFoundError. Its profiling output for this batch already exists in `05-audit` from the manual full run.
+- Spark settings on every activity: pool `sparkretail`, Small driver and executors (4 vCores, 28 GB), dynamic allocation with 1 to 2 executors.
+- Re-running is safe: writes replace only the `batch_date` partition, and Gold is overwritten with deterministic keys (ADR 0003).
+
+Runs so far:
+
+| Run | Date | Result |
+|---|---|---|
+| `5054ed65` (first attempt) | 2026-12-04 | Failed at notebook 01 (Part 2 local pandas code, FileNotFoundError). 01 was removed from the pipeline afterwards. |
+| `04a10cef-fd6e-4d24-8866-43ac9b012da1` | 2026-12-04 | Succeeded. All 7 activities: 00 3m33s, 02 1m48s, 03 1m48s, 04 2m4s, 05 2m4s, 06 1m33s, 07 1m34s (about 14.5 minutes end to end). |
+
+Cost: the pipeline object itself costs nothing and there is no new always-on resource. The cost of a run is the Spark session time on `sparkretail`, which auto-pauses after 5 idle minutes. The per-activity-run orchestration charge applies on top; its exact unit price is not verified here. Measured spend is tracked in `docs/cost_report.md`.

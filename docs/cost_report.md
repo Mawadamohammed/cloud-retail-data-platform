@@ -60,4 +60,4 @@ Limits of these controls: the budget alert is a notification, not a cap, and the
 
 - Before submission, read Cost analysis once more and add a row to section 1 if the figure has changed.
 - When the project is finished, delete the Spark pool (and the workspace if it is not needed) and keep only what must stay; storage alone costs cents.
-- If an orchestration pipeline is added later (the plan lists it as a later phase), measure its cost on a first run before scheduling it.
+- The orchestration pipeline `pl_retail_end_to_end` was added on 2026-12-04 (Phase 7). It is triggered by hand, with no schedule. A run costs the Spark session time on `sparkretail`; measure it in Cost analysis after a run (section 4).

@@ -51,6 +51,23 @@ jobs:
           sys.exit(1 if bad else 0)
           PY
 
+      - name: Python script compiles, no machine-specific paths
+        run: |
+          python3 -m py_compile pipelines/ingestion/validate_ingestion.py
+          python3 - <<'PY'
+          import glob, re, sys
+          PATTERN = re.compile(r"[A-Za-z]:" + r"\\+" + r"Users")
+          files = sorted(glob.glob("notebooks/*.ipynb") + glob.glob("pipelines/**/*.py", recursive=True))
+          bad = 0
+          for f in files:
+              text = open(f, encoding="utf-8").read()
+              if PATTERN.search(text):
+                  bad += 1
+                  print("MACHINE-SPECIFIC PATH:", f)
+          print(f"Scanned {len(files)} files, {bad} machine-specific path(s).")
+          sys.exit(1 if bad else 0)
+          PY
+
       - name: No secrets in the repository
         run: |
           python3 - <<'PY'

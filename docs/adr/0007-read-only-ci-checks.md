@@ -24,3 +24,7 @@ A workflow, `.github/workflows/ci.yml`, runs on every pull request and every pus
 ## Evidence
 
 - `.github/workflows/ci.yml`.
+
+## Amendment 2026-12-04
+
+The workflow now runs four checks, not three: "the ingestion script compiles and no notebook or script holds a machine-specific path" was added after this record was written. The decision (read-only, no secrets, no deployment) is unchanged.

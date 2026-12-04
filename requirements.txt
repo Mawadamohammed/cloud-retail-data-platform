@@ -1,0 +1,5 @@
+# Python dependencies for pipelines/ingestion/validate_ingestion.py
+# Local mode only needs pandas. The two azure packages are for --mode cloud.
+pandas>=2.0
+azure-storage-blob>=12.19.0
+azure-identity>=1.15.0

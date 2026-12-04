@@ -11,6 +11,9 @@ Each record explains one design decision of the Cloud Retail Data Platform: the 
 | [0005](0005-star-schema-order-item-grain.md) | Star schema at order-item grain with surrogate keys and an Unknown member | Implemented |
 | [0006](0006-small-spark-pool-auto-pause.md) | Small Synapse Spark pool with auto-pause and a budget alert | Implemented |
 | [0007](0007-read-only-ci-checks.md) | Read-only GitHub Actions checks | Implemented |
+| [0008](0008-synapse-pipeline-orchestration.md) | Synapse pipeline for end-to-end orchestration, manual trigger | Implemented |
+| [0009](0009-delta-lake-zorder-demo.md) | Delta Lake and Z-ordering shown on a copy, production Gold stays Parquet | Implemented |
+| [0010](0010-dedicated-sql-pool-warehouse.md) | Physical warehouse load on a small dedicated SQL pool, kept paused | Implemented |
 
 Template: Status, Context, Decision, Consequences, Evidence.
 
