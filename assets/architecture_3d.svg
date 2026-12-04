@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1012 660" width="1012" height="660">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050b1a"/><stop offset=".55" stop-color="#0a1633"/><stop offset="1" stop-color="#0b1d3f"/></linearGradient>
+<linearGradient id="tt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fd0ff"/><stop offset=".5" stop-color="#5b8cff"/><stop offset="1" stop-color="#b58bff"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14264f"/><stop offset="1" stop-color="#0a1633"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+<pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#5b8cff" opacity=".25"/></pattern>
+</defs>
+<rect width="1012" height="660" rx="14" fill="url(#bg)"/><rect width="1012" height="660" rx="14" fill="url(#dots)"/>
+<text x="40" y="44" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="4" fill="#7fb5ff">AZURE ARCHITECTURE</text>
+<text x="40" y="66" font-family="Consolas,Menlo,monospace" font-size="12" fill="#8fa6d4">Cloud Retail Data Platform  ·  release v1.1  ·  verified from the repository on 2026-12-04</text>
+<rect x="158" y="88" width="486" height="282" rx="14" fill="#0d1a38" stroke="#2c4f9e" stroke-opacity=".8" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="172" y="108" font-family="Consolas,Menlo,monospace" font-size="11" fill="#7fb5ff">ADLS Gen2  ·  stretaildatalake01  ·  container retail-data</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="5s" begin="0s" repeatCount="indefinite"/>
+<rect x="28" y="150" width="112" height="128" rx="12" fill="#6aa8ff" opacity=".22" filter="url(#soft)"/>
+<rect x="24" y="142" width="112" height="128" rx="12" fill="url(#card)" stroke="#6aa8ff" stroke-width="2"/>
+<rect x="36" y="142" width="88" height="3" fill="#6aa8ff" opacity=".9"/>
+<text x="38" y="169" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff">Source</text>
+<text x="38" y="186" font-family="Consolas,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#6aa8ff">OLIST</text>
+<text x="38" y="204" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">Kaggle dataset</text>
+<text x="38" y="220" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">9 CSV files</text>
+<text x="38" y="236" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">CC BY-NC-SA 4.0</text>
+</g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="5s" begin="0.3s" repeatCount="indefinite"/>
+<rect x="176" y="130" width="136" height="138" rx="12" fill="#ff9d4d" opacity=".22" filter="url(#soft)"/>
+<rect x="172" y="122" width="136" height="138" rx="12" fill="url(#card)" stroke="#ff9d4d" stroke-width="2"/>
+<rect x="184" y="122" width="112" height="3" fill="#ff9d4d" opacity=".9"/>
+<polygon points="182,162 190,166.0 190,173.2 182,169.2" fill="#c47530"/><polygon points="190,166.0 198,162 198,169.2 190,173.2" fill="#8e531f"/><polygon points="190,158.0 198,162 190,166.0 182,162" fill="#ffb06b" stroke="#fff" stroke-opacity=".6"/>
+<text x="186" y="149" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff">01-raw</text>
+<text x="216" y="166" font-family="Consolas,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#ff9d4d">BRONZE</text>
+<text x="186" y="184" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">9 CSV, as uploaded</text>
+<text x="186" y="200" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">read-only</text>
+<text x="186" y="216" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">checked by nb 00</text>
+</g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="5s" begin="0.6s" repeatCount="indefinite"/>
+<rect x="334" y="130" width="136" height="138" rx="12" fill="#9fd4ff" opacity=".22" filter="url(#soft)"/>
+<rect x="330" y="122" width="136" height="138" rx="12" fill="url(#card)" stroke="#9fd4ff" stroke-width="2"/>
+<rect x="342" y="122" width="112" height="3" fill="#9fd4ff" opacity=".9"/>
+<polygon points="340,162 348,166.0 348,173.2 340,169.2" fill="#8b97ab"/><polygon points="348,166.0 356,162 356,169.2 348,173.2" fill="#667186"/><polygon points="348,158.0 356,162 348,166.0 340,162" fill="#cfd8e6" stroke="#fff" stroke-opacity=".6"/>
+<text x="344" y="149" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">02-processed</text>
+<text x="374" y="166" font-family="Consolas,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#9fd4ff">SILVER</text>
+<text x="344" y="184" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">Parquet, 7 entities</text>
+<text x="344" y="200" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">451,535 rows</text>
+<text x="344" y="216" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">0 rejected</text>
+</g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="5s" begin="0.9s" repeatCount="indefinite"/>
+<rect x="492" y="130" width="136" height="138" rx="12" fill="#ffcf4a" opacity=".22" filter="url(#soft)"/>
+<rect x="488" y="122" width="136" height="138" rx="12" fill="url(#card)" stroke="#ffcf4a" stroke-width="2"/>
+<rect x="500" y="122" width="112" height="3" fill="#ffcf4a" opacity=".9"/>
+<polygon points="498,162 506,166.0 506,173.2 498,169.2" fill="#c4902a"/><polygon points="506,166.0 514,162 514,169.2 506,173.2" fill="#98691a"/><polygon points="506,158.0 514,162 506,166.0 498,162" fill="#ffd15a" stroke="#fff" stroke-opacity=".6"/>
+<text x="502" y="149" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff">03-curated</text>
+<text x="532" y="166" font-family="Consolas,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#ffcf4a">GOLD</text>
+<text x="502" y="184" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">Star schema, Parquet</text>
+<text x="502" y="200" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">fact_sales 112,108</text>
+<text x="502" y="216" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">0 unknown keys</text>
+</g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="5s" begin="1.2s" repeatCount="indefinite"/>
+<rect x="176" y="286" width="218" height="66" rx="12" fill="#ff7a7a" opacity=".22" filter="url(#soft)"/>
+<rect x="172" y="278" width="218" height="66" rx="12" fill="url(#card)" stroke="#ff7a7a" stroke-width="2"/>
+<rect x="184" y="278" width="194" height="3" fill="#ff7a7a" opacity=".9"/>
+<text x="186" y="305" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff">04-quarantine</text>
+<text x="186" y="322" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">rejected rows + reason code</text>
+</g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="5s" begin="1.5s" repeatCount="indefinite"/>
+<rect x="410" y="286" width="218" height="66" rx="12" fill="#5fe3c0" opacity=".22" filter="url(#soft)"/>
+<rect x="406" y="278" width="218" height="66" rx="12" fill="url(#card)" stroke="#5fe3c0" stroke-width="2"/>
+<rect x="418" y="278" width="194" height="3" fill="#5fe3c0" opacity=".9"/>
+<text x="420" y="305" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff">05-audit</text>
+<text x="420" y="322" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">validation, quality, reconciliation</text>
+</g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="5s" begin="0.4s" repeatCount="indefinite"/>
+<rect x="672" y="130" width="150" height="138" rx="12" fill="#b58bff" opacity=".22" filter="url(#soft)"/>
+<rect x="668" y="122" width="150" height="138" rx="12" fill="url(#card)" stroke="#b58bff" stroke-width="2"/>
+<rect x="680" y="122" width="126" height="3" fill="#b58bff" opacity=".9"/>
+<text x="682" y="149" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Serverless SQL</text>
+<text x="682" y="166" font-family="Consolas,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#b58bff">retail_dw</text>
+<text x="682" y="184" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">5 external tables</text>
+<text x="682" y="200" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">5 bi views</text>
+<text x="682" y="216" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">no dedicated pool</text>
+</g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="5s" begin="0.8s" repeatCount="indefinite"/>
+<rect x="846" y="130" width="146" height="138" rx="12" fill="#ffcf4a" opacity=".22" filter="url(#soft)"/>
+<rect x="842" y="122" width="146" height="138" rx="12" fill="url(#card)" stroke="#ffcf4a" stroke-width="2"/>
+<rect x="854" y="122" width="122" height="3" fill="#ffcf4a" opacity=".9"/>
+<text x="856" y="149" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff">Power BI</text>
+<text x="856" y="166" font-family="Consolas,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#ffcf4a">IMPORT MODE</text>
+<text x="856" y="184" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">reads the bi views</text>
+<text x="856" y="200" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">dashboard + report</text>
+<text x="856" y="216" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">5 of 5 checks match</text>
+</g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="5s" begin="1.8s" repeatCount="indefinite"/>
+<rect x="672" y="286" width="320" height="66" rx="12" fill="#5fe3c0" opacity=".22" filter="url(#soft)"/>
+<rect x="668" y="278" width="320" height="66" rx="12" fill="url(#card)" stroke="#5fe3c0" stroke-width="2"/>
+<rect x="680" y="278" width="296" height="3" fill="#5fe3c0" opacity=".9"/>
+<text x="682" y="305" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff">Security and cost</text>
+<text x="682" y="322" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">Managed identity  ·  RBAC  ·  TLS 1.2  ·  no secrets in code</text>
+<text x="682" y="338" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">Budget 20 USD, notify only</text>
+</g>
+<line x1="138" y1="191" x2="170" y2="191" stroke="#7fd0ff" stroke-width="2.5" stroke-opacity=".35"/>
+<line x1="138" y1="191" x2="170" y2="191" stroke="#bfe6ff" stroke-width="2.5" stroke-dasharray="6 8"><animate attributeName="stroke-dashoffset" values="28;0" dur="1.4s" repeatCount="indefinite"/></line>
+<polygon points="170.0,191.0 161.9,194.9 161.9,187.1" fill="#7fd0ff"/>
+<circle cx="154.0" cy="175.0" r="9" fill="#0a1633" stroke="#7fd0ff" stroke-width="1.5"/><text x="154.0" y="179.0" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#7fd0ff">1</text>
+<line x1="310" y1="191" x2="328" y2="191" stroke="#7fd0ff" stroke-width="2.5" stroke-opacity=".35"/>
+<line x1="310" y1="191" x2="328" y2="191" stroke="#bfe6ff" stroke-width="2.5" stroke-dasharray="6 8"><animate attributeName="stroke-dashoffset" values="28;0" dur="1.4s" repeatCount="indefinite"/></line>
+<polygon points="328.0,191.0 319.9,194.9 319.9,187.1" fill="#7fd0ff"/>
+<circle cx="319.0" cy="175.0" r="9" fill="#0a1633" stroke="#7fd0ff" stroke-width="1.5"/><text x="319.0" y="179.0" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#7fd0ff">2</text>
+<line x1="468" y1="191" x2="486" y2="191" stroke="#7fd0ff" stroke-width="2.5" stroke-opacity=".35"/>
+<line x1="468" y1="191" x2="486" y2="191" stroke="#bfe6ff" stroke-width="2.5" stroke-dasharray="6 8"><animate attributeName="stroke-dashoffset" values="28;0" dur="1.4s" repeatCount="indefinite"/></line>
+<polygon points="486.0,191.0 477.9,194.9 477.9,187.1" fill="#7fd0ff"/>
+<circle cx="477.0" cy="175.0" r="9" fill="#0a1633" stroke="#7fd0ff" stroke-width="1.5"/><text x="477.0" y="179.0" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#7fd0ff">3</text>
+<line x1="626" y1="191" x2="666" y2="191" stroke="#7fd0ff" stroke-width="2.5" stroke-opacity=".35"/>
+<line x1="626" y1="191" x2="666" y2="191" stroke="#bfe6ff" stroke-width="2.5" stroke-dasharray="6 8"><animate attributeName="stroke-dashoffset" values="28;0" dur="1.4s" repeatCount="indefinite"/></line>
+<polygon points="666.0,191.0 657.9,194.9 657.9,187.1" fill="#7fd0ff"/>
+<circle cx="646.0" cy="175.0" r="9" fill="#0a1633" stroke="#7fd0ff" stroke-width="1.5"/><text x="646.0" y="179.0" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#7fd0ff">4</text>
+<line x1="820" y1="191" x2="840" y2="191" stroke="#7fd0ff" stroke-width="2.5" stroke-opacity=".35"/>
+<line x1="820" y1="191" x2="840" y2="191" stroke="#bfe6ff" stroke-width="2.5" stroke-dasharray="6 8"><animate attributeName="stroke-dashoffset" values="28;0" dur="1.4s" repeatCount="indefinite"/></line>
+<polygon points="840.0,191.0 831.9,194.9 831.9,187.1" fill="#7fd0ff"/>
+<circle cx="830.0" cy="175.0" r="9" fill="#0a1633" stroke="#7fd0ff" stroke-width="1.5"/><text x="830.0" y="179.0" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#7fd0ff">5</text>
+<rect x="24" y="398" width="964" height="150" rx="14" fill="#0d1a38" stroke="#2c4f9e" stroke-opacity=".8" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="40" y="420" font-family="Consolas,Menlo,monospace" font-size="11" fill="#7fb5ff">Azure Synapse Analytics  ·  synapse-retail-mwd  ·  compute and orchestration</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="5s" begin="0.2s" repeatCount="indefinite"/>
+<rect x="44" y="442" width="236" height="100" rx="12" fill="#6aa8ff" opacity=".22" filter="url(#soft)"/>
+<rect x="40" y="434" width="236" height="100" rx="12" fill="url(#card)" stroke="#6aa8ff" stroke-width="2"/>
+<rect x="52" y="434" width="212" height="3" fill="#6aa8ff" opacity=".9"/>
+<text x="54" y="461" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff">Spark pool</text>
+<text x="54" y="478" font-family="Consolas,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#6aa8ff">SPARKRETAIL</text>
+<text x="54" y="496" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">Small, auto-pause 5 min</text>
+<text x="54" y="512" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">reads and writes every zone</text>
+<text x="54" y="528" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">through the managed identity</text>
+</g>
+<rect x="296" y="434" width="372" height="100" rx="12" fill="url(#card)" stroke="#b58bff" stroke-width="2"/>
+<text x="310" y="460" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff">PySpark notebooks 00 to 07</text>
+<rect x="310" y="474" width="38" height="26" rx="7" fill="#5fe3c0" opacity=".9"/><text x="329" y="492" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="800" fill="#0a1633">00</text>
+<rect x="354" y="474" width="38" height="26" rx="7" fill="#6aa8ff" opacity=".9"/><text x="373" y="492" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="800" fill="#0a1633">01</text>
+<rect x="398" y="474" width="38" height="26" rx="7" fill="#9fd4ff" opacity=".9"/><text x="417" y="492" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="800" fill="#0a1633">02</text>
+<rect x="442" y="474" width="38" height="26" rx="7" fill="#b58bff" opacity=".9"/><text x="461" y="492" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="800" fill="#0a1633">03</text>
+<rect x="486" y="474" width="38" height="26" rx="7" fill="#ffcf4a" opacity=".9"/><text x="505" y="492" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="800" fill="#0a1633">04</text>
+<rect x="530" y="474" width="38" height="26" rx="7" fill="#ffcf4a" opacity=".9"/><text x="549" y="492" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="800" fill="#0a1633">05</text>
+<rect x="574" y="474" width="38" height="26" rx="7" fill="#ff9d4d" opacity=".9"/><text x="593" y="492" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="800" fill="#0a1633">06</text>
+<rect x="618" y="474" width="38" height="26" rx="7" fill="#5fe3c0" opacity=".9"/><text x="637" y="492" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="800" fill="#0a1633">07</text>
+<text x="310" y="520" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" fill="#8fa6d4">validate, profile, silver, quality, gold, tests, insights, health</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="5s" begin="0.7s" repeatCount="indefinite"/>
+<rect x="692" y="442" width="284" height="100" rx="12" fill="#5fe3c0" opacity=".22" filter="url(#soft)"/>
+<rect x="688" y="434" width="284" height="100" rx="12" fill="url(#card)" stroke="#5fe3c0" stroke-width="2"/>
+<rect x="700" y="434" width="260" height="3" fill="#5fe3c0" opacity=".9"/>
+<text x="702" y="461" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff">Pipeline</text>
+<text x="702" y="478" font-family="Consolas,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#5fe3c0">PL_RETAIL_END_TO_END</text>
+<text x="702" y="496" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">notebooks 00, 02 to 07, in order</text>
+<text x="702" y="512" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">manual trigger, no schedule</text>
+<text x="702" y="528" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#b6c6e6">first run 2026-12-04: 7 of 7 Succeeded</text>
+</g>
+<rect x="24" y="562" width="964" height="58" rx="12" fill="#0e1b3d" stroke="#2c4f9e" stroke-opacity=".7"/>
+<text x="104.33333333333333" y="590" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="800" fill="#ffffff">451,535</text>
+<text x="104.33333333333333" y="608" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" fill="#8fa6d4">Silver rows, 7 entities</text>
+<text x="265.0" y="590" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="800" fill="#ffffff">0</text>
+<text x="265.0" y="608" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" fill="#8fa6d4">rejected rows, latest run</text>
+<text x="425.66666666666663" y="590" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="800" fill="#ffffff">112,108</text>
+<text x="425.66666666666663" y="608" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" fill="#8fa6d4">Gold fact_sales rows</text>
+<text x="586.3333333333334" y="590" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">R$ 13,496,408.43</text>
+<text x="586.3333333333334" y="608" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" fill="#8fa6d4">revenue</text>
+<text x="747.0" y="590" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">R$ 2,241,259.09</text>
+<text x="747.0" y="608" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" fill="#8fa6d4">freight</text>
+<text x="907.6666666666666" y="590" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">10.98 / 20 USD</text>
+<text x="907.6666666666666" y="608" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" fill="#8fa6d4">Nov cost (2026-12-01)</text>
+<text x="506" y="642" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="11.5" fill="#7fb5ff">GitHub shahdm-amr/cloud-retail-data-platform  ·  CI green  ·  release v1.1</text>
+<rect x="1" y="1" width="1010" height="658" rx="14" fill="none" stroke="#2c4f9e" stroke-opacity=".6" stroke-width="2"/>
+</svg>
