@@ -29,7 +29,7 @@ Team project (DEPI), 6 members. Bronze, Silver and Gold are built and validated,
 
 <img src="assets/flow_3d.svg" alt="Data flow from Olist CSV through Bronze, Silver and Gold" width="100%"/>
 
-![Azure architecture diagram](docs/architecture_diagram.png)
+<img src="assets/architecture_3d.svg" alt="Azure architecture diagram" width="100%"/>
 
 - **Storage:** ADLS Gen2 account `stretaildatalake01` (hierarchical namespace on), container `retail-data`, resource group `rg-retail-data-platform` (Poland Central).
 - **Zones:** `01-raw` (Bronze), `02-processed` (Silver, parquet), `04-quarantine` (rejected records with reason codes), `05-audit` (profiling, reconciliation and data-quality results), `03-curated` (Gold star schema, parquet).
@@ -62,7 +62,6 @@ Olist Brazilian E-Commerce Public Dataset (Kaggle): 9 CSV files, about 100k orde
 
 <img src="assets/star_3d.svg" alt="Gold layer star schema" width="100%"/>
 
-![Gold star schema diagram](docs/star_schema_diagram.png)
 
 <a id="design-choices"></a>
 <img src="assets/h_design.svg" alt="Design choices" width="100%"/>
@@ -101,9 +100,9 @@ Serving layer (2026-12-03): five SQL checks were run in Synapse serverless SQL (
 
 Orchestration (2026-12-04): the pipeline `pl_retail_end_to_end` ran notebooks 00 and 02 to 07 in order and all 7 activities Succeeded (run `04a10cef-fd6e-4d24-8866-43ac9b012da1`, about 14.5 minutes). Details: `docs/run_results/README.md` and `pipelines/pipeline_documentation.md`.
 
-![Synapse pipeline run](docs/run_results/pipeline_run_monitor.png)
+<img src="assets/pipeline_run_3d.svg" alt="Synapse pipeline run" width="100%"/>
 
-![Power BI dashboard](powerbi/dashboard_screenshot.png)
+<img src="assets/dashboard_3d.svg" alt="Power BI dashboard" width="100%"/>
 
 <img src="assets/evidence_3d.svg" alt="Synapse run evidence" width="100%"/>
 
