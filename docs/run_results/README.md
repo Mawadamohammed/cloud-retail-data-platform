@@ -73,6 +73,36 @@ Input counts match the ingestion validation log `pipelines/ingestion/ingestion_l
 
 `geolocation` (1,000,163 rows) and `order_reviews` (99,224 rows) passed ingestion validation but are not processed into Silver. They are out of scope and gated behind `ALLOW_PENDING`.
 
+## 04 - Silver to Gold
+
+Run scope: batch date `2026-01-01`, production build on 2026-11-30. Gold is written to `03-curated/` by `notebooks/04_silver_to_gold.ipynb`.
+
+Result: `fact_sales` has 112,108 rows, and 0 rows point to an Unknown dimension key (product, customer, store and date keys all 0).
+
+| Screenshot | What it shows |
+|---|---|
+| `04_gold_build.png` | Notebook 04, Fact_Sales build cell: the four Unknown-key checks all 0 and `fact_sales rows: 112108` (run of 2026-11-30) |
+
+## 05 - Gold Reconciliation
+
+Run scope: batch date `2026-01-01`, `notebooks/05_gold_reconciliation_tests.ipynb` against the production Gold.
+
+Result: every check PASS. `fact_sales` row count matches the Silver `order_items` of non-canceled orders (112,108), and revenue (13,496,408.43) and freight (2,241,259.09) match Silver to the cent.
+
+| Screenshot | What it shows |
+|---|---|
+| `05_gold_reconciliation.png` | Notebook 05 summary: all checks PASS and "ALL CHECKS PASSED - Gold layer reconciles with Silver." (run of 2026-11-30) |
+
+## Serverless SQL
+
+Run scope: Check 1 (Core KPIs) from `powerbi/tests/test_sql_results.md`, run on 2026-12-04 on the Built-in serverless SQL pool, database `retail_dw`, view `bi.vw_fact_sales`.
+
+Result matches Gold: revenue 13,496,408.43, freight 2,241,259.09, orders 98,205, average order value 137.43, items sold 112,108.
+
+| Screenshot | What it shows |
+|---|---|
+| `sql_serverless_result.png` | Check 1 result row on the Built-in serverless pool, database `retail_dw`: "Query executed successfully" (2026-12-04) |
+
 ## Pipeline run (pl_retail_end_to_end)
 
 Run ID `04a10cef-fd6e-4d24-8866-43ac9b012da1`, 2026-12-04, triggered by hand. All 7 activities Succeeded: notebooks 00 and 02 to 07.
@@ -80,3 +110,4 @@ Run ID `04a10cef-fd6e-4d24-8866-43ac9b012da1`, 2026-12-04, triggered by hand. Al
 | Screenshot | What it shows |
 |---|---|
 | `pipeline_run_monitor.png` | Monitor view of run `04a10cef-fd6e-4d24-8866-43ac9b012da1` (2026-12-04): all 7 activities Succeeded (00, 02 to 07) |
+| `pipeline_canvas.png` | Designer canvas of `pl_retail_end_to_end`: the 7 Notebook activities (00, 02 to 07) linked On-success |
