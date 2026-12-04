@@ -72,3 +72,11 @@ Input counts match the ingestion validation log `pipelines/ingestion/ingestion_l
 ### Pending entities
 
 `geolocation` (1,000,163 rows) and `order_reviews` (99,224 rows) passed ingestion validation but are not processed into Silver. They are out of scope and gated behind `ALLOW_PENDING`.
+
+## Pipeline run (pl_retail_end_to_end)
+
+Run ID `04a10cef-fd6e-4d24-8866-43ac9b012da1`, 2026-12-04, triggered by hand. All 7 activities Succeeded: notebooks 00 and 02 to 07.
+
+| Screenshot | What it shows |
+|---|---|
+| `pipeline_run_monitor.png` | Monitor view of run `04a10cef-fd6e-4d24-8866-43ac9b012da1` (2026-12-04): all 7 activities Succeeded (00, 02 to 07) |
