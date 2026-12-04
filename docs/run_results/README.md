@@ -111,3 +111,14 @@ Run ID `04a10cef-fd6e-4d24-8866-43ac9b012da1`, 2026-12-04, triggered by hand. Al
 |---|---|
 | `pipeline_run_monitor.png` | Monitor view of run `04a10cef-fd6e-4d24-8866-43ac9b012da1` (2026-12-04): all 7 activities Succeeded (00, 02 to 07) |
 | `pipeline_canvas.png` | Designer canvas of `pl_retail_end_to_end`: the 7 Notebook activities (00, 02 to 07) linked On-success |
+
+## 08 - Delta Lake demo
+
+Run scope: `notebooks/08_delta_lake_demo.ipynb`, run on 2026-12-04 on `sparkretail` (Spark 3.5, Delta Lake 3.2 built in). The notebook reads Gold `03-curated/fact_sales`, writes a Delta copy to `06-tmp/delta_demo/fact_sales`, runs `OPTIMIZE ... ZORDER BY (date_key)` and prints `DESCRIBE HISTORY`. Production Gold is read only; see ADR 0009.
+
+Result: the Delta copy has 112,108 rows and the counts match the source. `OPTIMIZE` compacted the 4 data files into 1 active file of 6,779,876 bytes; the history shows version 0 `WRITE` (112,108 rows) and version 1 `OPTIMIZE` (4 files removed, 1 added). The counts come from the Delta log; files removed by `OPTIMIZE` stay on disk until `VACUUM`.
+
+| Screenshot | What it shows |
+|---|---|
+| `08_delta_optimize.png` | Section 3 output: "Active data files before OPTIMIZE: 4" and "Active data files after OPTIMIZE: 1" (run of 2026-12-04) |
+| `08_delta_history.png` | Section 4 output: `DESCRIBE HISTORY` with version 1 `OPTIMIZE` (numRemovedFiles 4, numAddedFiles 1) and version 0 `WRITE` (112,108 rows) |
