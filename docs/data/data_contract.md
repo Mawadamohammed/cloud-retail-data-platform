@@ -53,7 +53,7 @@ Other layers in the same container:
 | Audit | `05-audit/` |
 
 Access: Synapse uses its Managed Identity. No SAS tokens or keys in code or on GitHub.
-The Silver layer rules are in `docs/data/silver_data_contract.md`. If anything conflicts, this document is the reference for names, types and decisions.
+The Silver layer rules are in `docs/data/silver_data_contract_en.md`. If anything conflicts, this document is the reference for names, types and decisions.
 
 ## 7. Decisions
 
