@@ -36,8 +36,8 @@ Team project (DEPI), 6 members. Bronze, Silver and Gold are built and validated,
 - **Compute:** Synapse workspace `synapse-retail-mwd`, Spark pool `sparkretail` (Small, auto-pause after 5 minutes).
 - **Orchestration:** the Synapse pipeline `pl_retail_end_to_end` runs notebooks 00 and 02 to 07 in order. It is triggered by hand, with no schedule. First run 2026-12-04: all 7 activities Succeeded. Details: `pipelines/pipeline_documentation.md`, section 12.
 - **Access:** the workspace managed identity holds Storage Blob Data Contributor on the container. No account keys or SAS tokens are stored in this repository.
-- **Serving:** serverless SQL database `retail_dw` (views in schema `bi` over the Gold tables), read by a Power BI report in Import mode. This serverless database is the warehouse layer by design: external tables sit over the Gold Parquet files in `03-curated`, no dedicated SQL pool is provisioned, and the layer costs nothing when idle. Scripts are in `sql/`, the report is in `powerbi/`.
-
+- **Serving:** serverless SQL database `retail_dw` (views in schema `bi` over the Gold tables), read by a Power BI report in Import mode. This serverless database is the default serving layer: external tables sit over the Gold Parquet files in `03-curated`, and it costs nothing when idle. The same 5 Gold tables are also physically loaded into a dedicated SQL pool `sqlpoolretail` (DW100c) as the warehouse layer; the pool is kept paused, so it bills nothing while idle (ADR 0010). Scripts are in `sql/`, the report is in `powerbi/`.
+  
 <a id="layers"></a>
 <img src="assets/h_layers.svg" alt="Layers" width="100%"/>
 
@@ -159,7 +159,7 @@ notebooks/                          Synapse notebooks 00 to 07
 pipelines/                          pipeline documentation (ingestion and orchestration)
 pipelines/ingestion/                ingestion validation script and JSON run logs
 powerbi/                            Power BI report, screenshot and QA checks
-sql/                                serverless SQL scripts: database, external tables, bi views, queries, checks
+sql/                                SQL scripts: serverless database, external tables, bi views, queries, checks, dedicated pool load
 ```
 
 <a id="status"></a>
