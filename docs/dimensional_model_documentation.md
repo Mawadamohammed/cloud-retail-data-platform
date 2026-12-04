@@ -11,7 +11,7 @@ These decisions describe what `notebooks/04_silver_to_gold.ipynb` does today.
 
 | # | Decision | Reason |
 |---|----------|--------|
-| 1 | **Dim_Store is built from Olist `sellers`** | Olist is a marketplace dataset with no physical stores. A seller is the closest concept to a store. The Power BI "Store Analysis" pages will therefore read as seller analysis. |
+| 1 | **Dim_Store is built from Olist `sellers`** | Olist is a marketplace dataset with no physical stores. A seller is the closest concept to a store. The Power BI "Store Analysis" pages therefore read as seller analysis. |
 | 2 | **Net Sales = item price** | Olist has no discount field. Freight is kept as a separate measure. If the team defines Net Sales differently (e.g. price + freight), only the `net_sales` expression in the build notebook changes. |
 | 3 | **Canceled orders are excluded from the fact** | They carry no completed revenue. Team can relax this filter if they want a full order funnel. |
 | 4 | **Grain = one row per order item** | The most detailed grain Olist supports; quantity is always 1 per row. |
@@ -89,7 +89,7 @@ One row per real customer (`customer_unique_id`), as the Silver contract defines
 
 ## 5. Data quality & reconciliation rules
 
-Implemented in `gold_reconciliation_tests.ipynb` (fails loudly on any violation):
+Implemented in `05_gold_reconciliation_tests.ipynb` (fails loudly on any violation):
 
 1. **PK uniqueness** on all five Gold tables, plus `customer_unique_id` unique in Dim_Customer and its row count equal to the distinct `customer_unique_id` count in Silver.
 2. **Grain check:** no duplicate (order_id, order_item_id) in Fact_Sales.
@@ -101,10 +101,10 @@ Implemented in `gold_reconciliation_tests.ipynb` (fails loudly on any violation)
 
 ## 6. Build & storage layout
 
-- Build: `silver_to_gold.ipynb` (PySpark, Synapse Spark pool; overwrite mode, idempotent).
+- Build: `04_silver_to_gold.ipynb` (PySpark, Synapse Spark pool; overwrite mode, idempotent).
 - Storage account / container (per Silver Data Contract v1.5): `stretaildatalake01` / `retail-data` on ADLS Gen2.
 - Silver batch consumed by both notebooks: `batch_date = 2026-01-01` (confirmed from the audit and reports).
-- Silver inputs. Entity path is `02-processed/<group>/<entity>/` (Silver Data Contract v1.5 section on zones, and `silver_path()` in `02_bronze_to_silver.ipynb`). The notebook writes Parquet with `partitionBy("batch_date")`, so the physical folder is e.g. `02-processed/sales/orders/batch_date=2026-01-01/`. The `<group>` level is part of the path; a path without it (as the main README currently describes, `02-processed/<entity>/batch_date=<batch>`) does not match the code. Paths used here:
+- Silver inputs. Entity path is `02-processed/<group>/<entity>/` (Silver Data Contract v1.6 section on zones, and `silver_path()` in `02_bronze_to_silver.ipynb`). The notebook writes Parquet with `partitionBy("batch_date")`, so the physical folder is e.g. `02-processed/sales/orders/batch_date=2026-01-01/`. The `<group>` level is part of the path; a path without it (`02-processed/<entity>/batch_date=<batch>`) does not match the code. Paths used here:
   `02-processed/sales/orders`, `02-processed/sales/order_items`, `02-processed/products/products`,
   `02-processed/products/product_category_translation`, `02-processed/customers/customers`,
   `02-processed/stores/sellers`. Every Silver read filters on one `batch_date` so batches never mix.
@@ -115,4 +115,4 @@ Implemented in `gold_reconciliation_tests.ipynb` (fails loudly on any violation)
 
 ## 7. Run status
 
-Built and verified on Synapse (Spark pool `sparkretail`) from the Silver batch `2026-01-01`, then published to `03-curated/` on 2026-11-30. Observed results: `fact_sales` has 112,108 rows and 0 rows point to an Unknown dimension key. `05_gold_reconciliation_tests.ipynb` passed all checks: the Fact row count equals the valid Silver `order_items` count (112,108), and `sum(sales_amount)` (13,496,408.43) and `sum(freight_value)` (2,241,259.09) match Silver.
+Built and verified on Synapse (Spark pool `sparkretail`) from the Silver batch `2026-01-01`, then published to `03-curated/` on 2026-11-30. Observed results: `fact_sales` has 112,108 rows and 0 rows point to an Unknown dimension key. `05_gold_reconciliation_tests.ipynb` passed all checks: the Fact row count equals the Silver `order_items` count of non-canceled orders (112,108; Silver has 112,650 items in total), and `sum(sales_amount)` (13,496,408.43) and `sum(freight_value)` (2,241,259.09) match Silver.
