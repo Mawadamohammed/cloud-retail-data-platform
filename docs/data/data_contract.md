@@ -23,7 +23,7 @@ customers: customer_id | orders: order_id | order_items: (order_id, order_item_i
 - Orders without items (775, non-completed statuses) are excluded from Fact_Sales.
 - Missing product_category_name → `unknown`.
 - Missing translations added manually: pc_gamer → pc_gamer, portateis_cozinha_e_preparadores_de_alimentos → portable_kitchen_food_preparers.
-- Net Sales definition (with or without freight_value): to be agreed with Member 5.
+- Net Sales = item price. `freight_value` is a separate column (see section 7, item 1).
 
 ## 5. Bronze
 Raw files are kept unchanged, with original names and types.
