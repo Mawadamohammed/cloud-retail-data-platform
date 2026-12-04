@@ -24,9 +24,11 @@ flowchart LR
     N01 --> AUDIT
     N02 --> AUDIT
     N03 --> AUDIT
+    GOLD --> N06["06 business insights"]
+    AUDIT --> N07["07 pipeline health"]
 ```
 
-Notebook 05 only reads (Gold and Silver) and fails if a check fails. It writes nothing to storage.
+Notebooks 05, 06 and 07 only read (05 reads Gold and Silver, 06 reads Gold, 07 reads Audit). They write nothing to storage; 05 fails if a check fails. The Synapse pipeline `pl_retail_end_to_end` runs notebooks 00 and 02 to 07 in order, triggered by hand (notebook 01 stays manual; see `docs/monitoring.md`).
 
 ## 2. Layers and zones
 
@@ -50,6 +52,8 @@ The first Gold run used the isolated path `06-tmp/gold_smoke_test/`. The product
 | `03_data_quality.ipynb` | Silver, Quarantine, Audit reconciliation | Audit: `results` |
 | `04_silver_to_gold.ipynb` | Silver, 6 entities (section 4), one `batch_date` | Gold, 5 tables |
 | `05_gold_reconciliation_tests.ipynb` | Gold and Silver | Nothing (pass or fail checks) |
+| `06_business_insights.ipynb` | Gold, 5 tables | Nothing (read-only insights, results in `docs/insights.md`) |
+| `07_pipeline_health.ipynb` | Audit: results of notebooks 00, 02 and 03 | Nothing (read-only health view) |
 
 ## 4. Per-entity flow, Bronze to Silver
 
@@ -153,5 +157,5 @@ Observed on 2026-11-30 (`docs/dimensional_model_documentation.md`, section 7):
 - Silver `order_payments` is not used by Gold.
 - `geolocation` and `order_reviews` are not processed beyond Bronze.
 - Re-runs are idempotent. Silver and Quarantine overwrite only the `batch_date` partition; Gold tables are overwritten with deterministic keys. Readers must filter on one `batch_date` so batches are not mixed (Silver contract section 11.2).
-- The Silver data contract (section 15, decision 1) still lists the orphan-key policy as open, while Gold implements the Unknown member. The two documents should be reconciled.
+- The orphan-key policy is closed (Silver data contract, section 15, decision 1, closed 2026-12-03): a broken foreign key is kept in Silver and reported, and Gold maps it to the Unknown member (key -1), which is what notebook 04 implements.
 - The consumption layer (serverless SQL and Power BI) is described in `docs/dimensional_model_documentation.md` and is not part of this lineage.
