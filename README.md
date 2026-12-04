@@ -94,7 +94,7 @@ Results at a glance (all values come from the documents in the right column):
 
 Latest full run (2026-11-29, batch `2026-01-01`): all 7 active entities processed end to end, rejected = 0 everywhere, all data-quality checks PASS, one WARN (9 zero-value payments in `order_payments`). Screenshots below are from `docs/run_results/` (00 covers the 9 source files; 01 to 03 show the `orders` entity).
 
-Gold (2026-11-30, batch `2026-01-01`): notebook `04_silver_to_gold.ipynb` built the star schema into `03-curated` (`fact_sales` 112,108 rows, 0 rows pointing to an Unknown dimension key) and `05_gold_reconciliation_tests.ipynb` passed all checks: `fact_sales` row count equals the Silver `order_items` of non-canceled orders (112,108; Silver has 112,650 items in total), revenue 13,496,408.43 and freight 2,241,259.09 match Silver.
+Gold (2026-11-30, batch `2026-01-01`): notebook `04_silver_to_gold.ipynb` built the star schema into `03-curated` (`fact_sales` 112,108 rows, 0 rows pointing to an Unknown dimension key) and `05_gold_reconciliation_tests.ipynb` passed all checks: `fact_sales` row count equals the Silver `order_items` of non-canceled orders (112,108; Silver has 112,650 items in total, the difference being the 542 items of canceled orders), revenue 13,496,408.43 and freight 2,241,259.09 match Silver.
 
 Serving layer (2026-12-03): five SQL checks were run in Synapse serverless SQL (`retail_dw`, schema `bi`) and all match the Power BI dashboard: revenue R$ 13.50M, freight 2.24M, 98,205 orders, average order value 137.43. Queries and results: `powerbi/tests/test_sql_results.md`.
 
