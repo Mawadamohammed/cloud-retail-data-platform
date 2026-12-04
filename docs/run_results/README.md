@@ -118,6 +118,17 @@ Run scope: `notebooks/08_delta_lake_demo.ipynb`, run on 2026-12-04 on `sparkreta
 
 Result: the Delta copy has 112,108 rows and the counts match the source. `OPTIMIZE` compacted the 4 data files into 1 active file of 6,779,876 bytes; the history shows version 0 `WRITE` (112,108 rows) and version 1 `OPTIMIZE` (4 files removed, 1 added). The counts come from the Delta log; files removed by `OPTIMIZE` stay on disk until `VACUUM`.
 
+## 09 - Dedicated SQL pool warehouse load
+
+Run scope: `sql/07_dedicated_pool_load.sql`, run on 2026-12-04 in Synapse Studio on the dedicated SQL pool `sqlpoolretail` (DW100c, Poland Central), database `retail_dw`. The script creates the external tables over the Gold Parquet in `03-curated` and copies the 5 tables into warehouse storage with CTAS. See ADR 0010.
+
+Result: warehouse row counts equal the lake on all 5 tables (`fact_sales` 112,108; `dim_date` 775; `dim_product` 32,952; `dim_customer` 96,097; `dim_store` 3,096). Revenue (13,496,408.43) and freight (2,241,259.09) match Gold, the Unknown-key check returns 0, and all four foreign-key joins return 112,108 rows. The pool was paused in the same sitting, after one billed clock hour of DW100c.
+
+| Screenshot | What it shows |
+|---|---|
+| `sqlpool_validation.png` | Validation output in the dedicated pool: the four foreign-key join counts, the 5 row counts, and the revenue and freight totals with the 0 Unknown-key check (2026-12-04) |
+| `sqlpool_paused.png` | SQL pools page of the workspace: `sqlpoolretail` status Paused (2026-12-04) |
+
 | Screenshot | What it shows |
 |---|---|
 | `08_delta_optimize.png` | Section 3 output: "Active data files before OPTIMIZE: 4" and "Active data files after OPTIMIZE: 1" (run of 2026-12-04) |
