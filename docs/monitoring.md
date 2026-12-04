@@ -61,8 +61,8 @@ Known WARN in the latest full run: 9 rows in `order_payments` have `payment_valu
 
 - The health check shows the state saved by the last run of each notebook. It does not re-run any check and does not look at the data itself.
 - Notebook 05 saves nothing, so Gold results are not part of the health check. The Gold run result is in `docs/dimensional_model_documentation.md` (section 7).
-- There is no scheduled run and no alert on a failure; the check is run by hand.
-
+- There is no scheduled run and no alert on a failure. The notebooks can be run by hand, or through the Synapse pipeline `pl_retail_end_to_end` (section 8), which is triggered by hand.
+  
 ## 6. Cost
 
 One short Spark session on the existing `sparkretail` pool (Small, auto-pause after 5 idle minutes): about fifteen small Parquet reads and no write. The cost comes from the session time. Stop the session after the run. The measured cost is not recorded here yet; see `docs/cost_report.md` for how to read it.
@@ -84,4 +84,12 @@ Run of `notebooks/07_pipeline_health.ipynb` on Synapse on 2026-11-30 for batch `
 | Total | | 451,535 | 451,535 | 0 | | 1 |
 
 The counts match the run results in `docs/run_results/README.md`. The WARN on `order_payments` is consistent with the known warning there: 9 rows have `payment_value = 0`, which the contract allows (see section 4 of this page).
+
+## 8. Synapse pipeline
+
+The notebooks can also be run as one pipeline: `pl_retail_end_to_end` in the Synapse workspace runs notebooks 00, then 02 to 07, in order with On-success links. It is started by hand (Trigger now); there is no schedule. A failed activity stops the chain and marks the run Failed. Runs are watched in the Monitor hub under Pipeline runs.
+
+Notebook 01 stays out of the pipeline on purpose: its second part is local pandas code that is marked "Not for running on Synapse", and a pipeline runs the whole notebook. Its profiling output for this batch already exists in `05-audit` from the manual full run, so the health check is unaffected.
+
+First run: 2026-12-04, all 7 activities Succeeded, about 14.5 minutes end to end. Full details and settings: `pipelines/pipeline_documentation.md`, section 12.
 
