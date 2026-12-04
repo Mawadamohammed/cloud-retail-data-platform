@@ -121,7 +121,7 @@ Prerequisites (Azure portal, resource group `rg-retail-data-platform`):
 <a id="security"></a>
 <img src="assets/h_security.svg" alt="Validation and security" width="100%"/>
 
-- `pipelines/ingestion/validate_ingestion.py` checks per-file row counts of the 9 CSVs against `data/README.md` and writes a JSON log per run.
+- `pipelines/ingestion/validate_ingestion.py` checks per-file row counts of the 9 CSVs against `data/README.md` and writes a JSON log per run. Local setup: `pip install -r requirements.txt` (`pandas`; the two `azure-*` packages are only needed for `--mode cloud`).
 - No secrets in this repository. Cloud access runs through the Synapse managed identity. Details: `docs/security.md`.
 - Budget `retail-budget` (20 USD/month, resource group scope, email alerts at 50, 80 and 100 percent) notifies but does not cap spend. The Spark pool auto-pauses after 5 idle minutes.
 - Spend is tracked in `docs/cost_report.md`. The latest reading is 10.98 USD for the resource group (2026-12-01, a snapshot, not a live value).
