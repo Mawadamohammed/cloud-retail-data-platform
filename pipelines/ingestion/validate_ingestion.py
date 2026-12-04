@@ -1,8 +1,8 @@
 """Validate raw Olist files in Bronze (ADLS Gen2) and write an ingestion log.
 
 Local (original CSVs in one flat folder):
-  python validate_ingestion.py --mode local --path C:\\Users\\HI-55\\olist_raw --batch-date 2026-01-01
-
+  python validate_ingestion.py --mode local --path data/raw --batch-date 2026-01-01
+  
 Cloud (01-raw/<group>/ on stretaildatalake01):
   Option A, SAS token:  $env:AZURE_SAS = "<token>"
   Option B, your Azure login (needs a Storage Blob Data Reader role): az login
